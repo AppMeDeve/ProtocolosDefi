@@ -1,0 +1,6 @@
+{
+  "name": "Monitor DeFi",
+  "description": "Acompanhe suas posições na Aave, Morpho e Venus e o saldo das carteiras em todas as redes: preço de liquidação e simulações.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
