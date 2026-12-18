@@ -11,15 +11,15 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='44' cy='20' r='4' fill='%2310b981'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%2338bdf8'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Monitor DeFi">
-<meta property="og:description" content="Acompanhe suas posições na Aave, Morpho, Venus e Kamino e o saldo das carteiras em todas as redes: preço de liquidação e simulações.">
+<meta property="og:description" content="Acompanhe suas posições na Aave, Morpho, Venus, Kamino e Uniswap v3 e o saldo das carteiras em todas as redes: preço de liquidação e simulações.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Monitor DeFi">
-<meta name="twitter:description" content="Acompanhe suas posições na Aave, Morpho, Venus e Kamino e o saldo das carteiras em todas as redes: preço de liquidação e simulações.">
+<meta name="twitter:description" content="Acompanhe suas posições na Aave, Morpho, Venus, Kamino e Uniswap v3 e o saldo das carteiras em todas as redes: preço de liquidação e simulações.">
 <!-- Depois de hospedar, adicione (URLs precisam ser absolutas, do seu domínio):
      <meta property="og:url" content="https://SEU-DOMINIO/">
      <meta property="og:image" content="https://SEU-DOMINIO/preview.png">  (ideal: 1200x630) -->
-<meta name="description" content="Acompanhe suas posições na Aave, Morpho, Venus e Kamino e o saldo das carteiras em todas as redes: preço de liquidação e simulações.">
+<meta name="description" content="Acompanhe suas posições na Aave, Morpho, Venus, Kamino e Uniswap v3 e o saldo das carteiras em todas as redes: preço de liquidação e simulações.">
 <style>
 :root{
   color-scheme: dark;
@@ -41,12 +41,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,select,summary,label,.wn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,var(--bg-glow) 0%,var(--bg) 60%);background-color:var(--bg);color:var(--text);font:14px/1.45 Inter,Segoe UI,system-ui,sans-serif;min-height:100vh;min-height:100dvh}
 a{color:var(--accent);text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:max(16px,env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.wrap{max-width:1180px;margin:0 auto;padding:8px 16px 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 10px;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .brand{font-weight:700;font-size:18px;display:flex;gap:10px;align-items:center}
 .brand .logo{flex:none;display:block}
 .brand small{color:var(--muted);font-weight:500;font-size:12px}
-.hdr-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hdr-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
 .ver-badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--text-2);font:600 11px/1 var(--mono)}
 @keyframes radarSweepSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes radarPulseWave{0%{transform:scale(0.35);opacity:.75}100%{transform:scale(1.15);opacity:0}}
@@ -58,12 +58,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 @media (prefers-reduced-motion:reduce){
   .radar-sweep,.radar-pulse,.radar-ping-a,.radar-ping-b{animation:none}
 }
-.theme-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;font-size:12px;border-radius:10px;white-space:nowrap}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 10px;font-size:12px;border-radius:10px;white-space:nowrap}
 /* largura fixa: o rótulo muda ao clicar (Alertas/Alertas ON, Claro/Escuro, Privacidade/Oculto) e não pode reorganizar o header */
-#notifBtn{min-width:9.5em}
-#privacyBtn{min-width:10em}
-#themeBtn{min-width:7.5em}
-.hdr-sel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:7px 9px;color:var(--text-2);font:600 12px Inter,Segoe UI,system-ui,sans-serif;cursor:pointer}
+#notifBtn{min-width:8.2em}
+#privacyBtn{min-width:8.8em}
+#themeBtn{min-width:6.8em}
+#authBtn{max-width:13em}
+#authBtn .auth-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdr-sel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:6px 8px;color:var(--text-2);font:600 12px Inter,Segoe UI,system-ui,sans-serif;cursor:pointer}
 .hdr-sel.on{border-color:var(--accent);color:var(--text);background:var(--ghost-on)}
 .priv{transition:filter .18s ease}
 body.privacy .priv{filter:blur(7px);user-select:none}
@@ -82,6 +84,39 @@ body.privacy .priv{filter:blur(7px);user-select:none}
 .hf-target-btn{padding:3px 8px;font-size:11px;border-radius:7px}
 .hf-target-res{color:var(--text-2);font-variant-numeric:tabular-nums}
 .hf-target-res b{color:var(--text)}
+.hf-sim{margin:8px 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel);display:flex;flex-direction:column;gap:9px;font-size:12px}
+.hf-sim.collapsed{padding:8px 12px;gap:0}
+.hf-sim-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hf-sim-head-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.hf-sim-head-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hf-sim-head b{font-size:12.5px;color:var(--text)}
+.hf-sim-tgl{display:inline-flex;align-items:center;gap:5px}
+.hf-sim-body{display:flex;flex-direction:column;gap:9px}
+.hf-sim-body[hidden]{display:none}
+.hf-sim-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hf-sim-box{background:var(--panel-2);border:1px solid var(--border);border-radius:9px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.hf-sim-lbl{font-size:11.5px;font-weight:700;color:var(--text-2);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.hf-sim-lbl.add{color:var(--good)}
+.hf-sim-lbl.pay{color:var(--accent)}
+.hf-sim-lbl.bor{color:var(--warn)}
+.hf-sim-row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.hf-sim-sel{flex:1 1 96px;min-width:0;max-width:48%;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:6px 8px;color:var(--text);font:600 12.5px Inter,Segoe UI,sans-serif}
+.hf-sim-inp-wrap{flex:1 1 118px;min-width:0;display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:0 6px 0 8px}
+.hf-sim-inp-wrap:focus-within{border-color:var(--accent)}
+.hf-sim-inp-wrap>span{color:var(--muted);font:600 11.5px var(--mono);user-select:none}
+.hf-sim-inp{width:100%;min-width:0;background:transparent;border:0;outline:0;padding:6px 2px;color:var(--text);font:600 13px var(--mono);text-align:right}
+.hf-sim-max{padding:3px 7px;font-size:11px;border-radius:6px;flex:none}
+.hf-sim-sub{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:16px}
+.hf-sim-res{padding:8px 10px;border-radius:9px;border:1px dashed var(--border);background:var(--panel-2);display:flex;flex-direction:column;gap:6px;font-variant-numeric:tabular-nums}
+.hf-sim-res.on{border-style:solid;border-color:rgba(57,135,229,.45);background:rgba(57,135,229,.07)}
+.hf-sim-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.hf-sim-arr{color:var(--muted);font-weight:700}
+.hf-sim-new b{font-size:16px}
+.hf-sim-meta{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--text-2)}
+.hf-sim-meta b{color:var(--text)}
+@media (max-width:960px){
+  .hf-sim-grid{grid-template-columns:1fr}
+}
 .wchip .wn{font-weight:600;cursor:pointer;border-bottom:1px dashed transparent;padding:1px 2px;border-radius:4px}
 .wchip .wn:hover{border-bottom-color:var(--accent);color:var(--accent)}
 .wchip .wn-edit{width:120px;background:var(--panel-2);border:1px solid var(--accent);border-radius:6px;padding:3px 6px;color:var(--text);font:600 12px Inter,Segoe UI,sans-serif}
@@ -134,20 +169,29 @@ th:first-child,td:first-child{text-align:left}
 .liq-status-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--good);color:var(--good);background:rgba(34,197,94,.14)}
 .liq-alert.warn .liq-status-pill{border-color:var(--warn);color:var(--warn);background:rgba(234,179,8,.18)}
 .liq-alert.danger .liq-status-pill{border-color:var(--bad);color:var(--bad);background:rgba(239,68,68,.20)}
-.move-alert{margin:10px 0;padding:12px 14px;border-radius:12px;border:1.5px solid var(--accent);background:var(--panel);display:flex;flex-direction:column;gap:6px;font-size:13px}
+.move-alert{margin:10px 0;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--panel);display:flex;flex-direction:column;gap:8px;font-size:13px}
+.move-alert.has-alerts{border-color:var(--accent)}
 .move-alert[hidden]{display:none}
-.mv-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.mv-clear{padding:4px 10px;font-size:12px;border-radius:8px}
-.mv{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:7px 0 2px;border-top:1px solid var(--border)}
+.mv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mv-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.mv-count{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:999px;font:700 11px/1.2 var(--mono);background:var(--panel-2);border:1px solid var(--border);color:var(--text-2)}
+.move-alert.has-alerts .mv-count{border-color:var(--accent);color:var(--accent);background:var(--ghost-on)}
+.mv-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mv-btn{padding:5px 10px;font-size:12px;border-radius:8px;display:inline-flex;align-items:center;gap:5px}
+.mv-list{display:flex;flex-direction:column;max-height:260px;overflow-y:auto;padding-right:2px}
+.mv{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:7px 0;border-top:1px solid var(--border)}
 .mv-tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
 .mv.in .mv-tag{color:var(--good)}
 .mv.out .mv-tag{color:var(--bad)}
+.mv.hf .mv-tag{color:var(--bad);background:rgba(239,68,68,.12)}
 .mv-main{font-variant-numeric:tabular-nums}
 .mv-usd{color:var(--muted);font-variant-numeric:tabular-nums}
 .mv-meta{color:var(--muted);font-size:12px;margin-left:auto}
+.mv-del{background:transparent;border:0;color:var(--muted);padding:2px 6px;font-size:16px;line-height:1;border-radius:6px;cursor:pointer}
+.mv-del:hover{color:var(--bad);background:var(--hover-bg)}
+.mv-empty{color:var(--muted);font-size:12px;padding:8px 0 4px;border-top:1px solid var(--border)}
 .mv-status{color:var(--muted);font-size:12px;min-height:17px}
-.move-alert.idle{border:0;background:none;padding:0;margin:4px 0 0;gap:0}
-.mv-idle{color:var(--muted);font-size:12px;height:17px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.move-alert.collapsed{padding:8px 12px;gap:4px}
 /* Estabilidade do topo: nada aqui muda de largura/altura quando o conteúdo é atualizado */
 #lastUpdate{display:inline-block;width:20em;max-width:100%;height:17px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;vertical-align:middle}
 .wchip .wv{display:inline-block;min-width:6.5em;text-align:right;white-space:nowrap}
@@ -156,11 +200,23 @@ th:first-child,td:first-child{text-align:left}
 .liq-badge.warn{border-color:var(--warn);background:rgba(234,179,8,.10)}
 .liq-badge.danger{border-color:var(--bad);background:rgba(239,68,68,.12)}
 .liq-badge b{font-family:var(--mono);color:var(--text)}
+.popup-host{position:fixed;top:14px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 28px));pointer-events:none}
+.popup-toast{pointer-events:auto;background:var(--panel);border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.48);display:flex;flex-direction:column;gap:6px;font-size:13px;animation:popupSlideIn .22s ease-out}
+.popup-toast.hf{border-color:var(--bad)}
+.popup-toast.move{border-color:var(--accent)}
+.popup-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.popup-toast.hf .popup-title{color:var(--bad)}
+.popup-toast.move .popup-title{color:var(--accent)}
+.popup-close{background:transparent;border:0;color:var(--muted);padding:2px 6px;font-size:18px;line-height:1;border-radius:6px;cursor:pointer}
+.popup-close:hover{color:var(--text);background:var(--hover-bg)}
+.popup-body{color:var(--text);display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-variant-numeric:tabular-nums}
+@keyframes popupSlideIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 details summary{cursor:pointer;color:var(--text-2)}
 .donate-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:18px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .donate-info{display:flex;align-items:center;gap:10px;min-width:0}
 .donate-info img{width:24px;height:24px;border-radius:50%;flex:none}
-.donate-title{font-weight:700;font-size:13px;color:var(--text)}
+.donate-title{font-weight:700;font-size:13px;color:var(--text);display:inline-flex;align-items:center;gap:6px}
+.donate-coffee{flex:none;color:#f59e0b}
 .donate-sub{font-size:12px;color:var(--text-2)}
 .donate-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
 .donate-addr{background:var(--panel-2);border:1px solid var(--border);border-radius:9px;padding:7px 10px;font:600 12px/1.3 var(--mono);color:var(--text);word-break:break-all}
@@ -169,6 +225,42 @@ details summary{cursor:pointer;color:var(--text-2)}
 .donate-qr{flex:none;background:#fff;padding:6px;border-radius:10px;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;width:108px;height:108px}
 .donate-qr img,.donate-qr canvas{display:block;width:96px;height:96px}
 footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
+.visit-box{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--text-2);font-size:11px;font-variant-numeric:tabular-nums}
+.visit-box b{color:var(--text);font-family:var(--mono)}
+.visit-dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 6px var(--good)}
+.auth-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(5,8,15,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.auth-backdrop[hidden]{display:none}
+.auth-modal{width:100%;max-width:410px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:12px}
+.auth-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.auth-head h2{margin:0;font-size:16px}
+.auth-close{background:transparent;border:0;color:var(--muted);padding:4px 8px;font-size:20px;line-height:1;border-radius:8px;cursor:pointer}
+.auth-close:hover{color:var(--text);background:var(--hover-bg)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel-2);padding:4px;border-radius:10px;border:1px solid var(--border)}
+.auth-tab{background:transparent;color:var(--text-2);border:0;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:600;cursor:pointer}
+.auth-tab.on{background:var(--accent-btn);color:#fff}
+.auth-form{display:flex;flex-direction:column;gap:10px}
+.auth-field{display:flex;flex-direction:column;gap:4px}
+.auth-field label{font-size:12px;font-weight:600;color:var(--text-2)}
+.auth-field input{width:100%;background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font:13.5px Inter,Segoe UI,system-ui,sans-serif}
+.auth-pw-wrap{position:relative;display:flex;align-items:center}
+.auth-pw-wrap input{padding-right:40px}
+.auth-pw-eye{position:absolute;right:6px;background:transparent;border:0;color:var(--muted);padding:5px 7px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center}
+.auth-pw-eye:hover{color:var(--text);background:var(--hover-bg)}
+.auth-chk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-2);cursor:pointer;user-select:none}
+.auth-chk input{accent-color:var(--accent);width:16px;height:16px;cursor:pointer}
+.auth-msg{font-size:12.5px;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--panel-2)}
+.auth-msg.err{border-color:rgba(239,68,68,.55);color:var(--bad);background:rgba(239,68,68,.10)}
+.auth-msg.ok{border-color:rgba(34,197,94,.55);color:var(--good);background:rgba(34,197,94,.10)}
+.auth-msg[hidden]{display:none}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.4;background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.auth-foot{display:flex;flex-direction:column;gap:8px;padding-top:4px;border-top:1px solid var(--border)}
+.auth-profile{background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.auth-profile-name{font-weight:700;font-size:15px;color:var(--text)}
+.auth-profile-sub{font-size:12px;color:var(--text-2);font-family:var(--mono)}
+.auth-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.auth-backup-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.auth-danger{border-color:rgba(239,68,68,.5)!important;color:var(--bad)!important}
+.auth-danger:hover{background:rgba(239,68,68,.12)!important}
 @media (max-width:600px){
   .tile .v,.vb .vusd{font-size:17px}
   .tiles{grid-template-columns:1fr 1fr}
@@ -237,15 +329,15 @@ input:focus-visible,select:focus-visible{outline-offset:0;border-color:var(--acc
 @media (pointer:coarse){
   button{min-height:44px}
   .wchip{min-height:44px}
-  .hdr-sel,.ctrl select,.swap select{min-height:44px}
-  .ctrl input,.swap input{min-height:44px}
+  .hdr-sel,.ctrl select,.swap select,.hf-sim-sel{min-height:44px}
+  .ctrl input,.swap input,.hf-sim-inp{min-height:44px}
   .wchip input[type=checkbox]{width:24px;height:24px;margin:10px}
   .wchip .wdel,.wchip .wcopy,.undo{min-width:44px}
   .tvbox.locked .tvlock{display:flex;position:absolute;top:10px;left:0;width:100%;height:calc(100% - 10px);align-items:center;justify-content:center;border-radius:10px;background:rgba(11,15,23,.55);color:#fff;font-size:14px}
   .tvbox:not(.locked)+.tvunlock{display:inline-flex;align-items:center;margin-top:8px}
 }
 @media (max-width:600px){
-  .search input,.ctrl input,.ctrl select,.swap input,.swap select,.hdr-sel,.wchip .wn-edit{font-size:16px}
+  .search input,.ctrl input,.ctrl select,.swap input,.swap select,.hf-sim-inp,.hf-sim-sel,.hdr-sel,.wchip .wn-edit{font-size:16px}
   .wchip .wn-edit{width:140px}
 }
 </style>
@@ -280,11 +372,14 @@ input:focus-visible,select:focus-visible{outline-offset:0;border-color:var(--acc
         <circle class="radar-ping-b" cx="23" cy="39" r="2.2" fill="#38bdf8" opacity="0.85"/>
         <circle cx="32" cy="32" r="3.5" fill="#38bdf8"/>
       </svg>
-      <h1 class="brand-title">Monitor DeFi<br><small>Aave + Morpho + Venus + Kamino + carteira</small></h1>
+      <h1 class="brand-title">Monitor DeFi<br><small>Aave + Morpho + Venus + Kamino + Uniswap + carteira</small></h1>
     </div>
     <div class="hdr-right">
-      <span class="ver-badge" id="appVersion" title="Versão atual da aplicação">v2.2.0</span>
-      <span class="hint" id="lastUpdate"></span>
+      <span class="ver-badge" id="appVersion" title="Versão atual da aplicação">v2.5.2</span>
+      <button type="button" class="ghost theme-btn" id="authBtn" title="Entrar, criar conta local ou gerenciar perfil">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="auth-lbl">Entrar</span>
+      </button>
       <label for="autoRefreshSel" class="sr-only">Intervalo de atualização automática</label>
       <select class="hdr-sel" id="autoRefreshSel" title="Atualização automática das posições">
         <option value="0">Auto: Manual</option>
@@ -306,6 +401,10 @@ input:focus-visible,select:focus-visible{outline-offset:0;border-color:var(--acc
       <button type="button" class="ghost theme-btn" id="themeBtn" aria-label="Alternar tema"></button>
     </div>
   </header>
+  <div class="popup-host" id="popupToastHost" aria-live="assertive"></div>
+  <div class="auth-backdrop" id="authBackdrop" hidden>
+    <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle"></div>
+  </div>
   <main>
     <div class="search">
       <label for="addr" class="sr-only">Endereço da carteira EVM ou Solana</label>
@@ -317,8 +416,9 @@ input:focus-visible,select:focus-visible{outline-offset:0;border-color:var(--acc
     <div class="proto-bar">
       <div class="proto-pills" id="protoStatus"></div>
       <div class="wtools">
-        <button type="button" class="ghost" id="exportW" title="Exportar lista de carteiras em JSON">Exportar JSON</button>
-        <button type="button" class="ghost" id="importW" title="Importar lista de carteiras de um arquivo JSON">Importar JSON</button>
+        <span class="hint" id="lastUpdate"></span>
+        <button type="button" class="ghost" id="exportW" title="Exportar backup completo (conta local, carteiras, Histórico de Avisos e preferências)">Exportar JSON</button>
+        <button type="button" class="ghost" id="importW" title="Restaurar backup completo (conta local, carteiras, Histórico de Avisos e preferências)">Importar JSON</button>
         <input type="file" id="importFile" accept=".json,application/json" hidden>
       </div>
     </div>
@@ -356,8 +456,8 @@ input:focus-visible,select:focus-visible{outline-offset:0;border-color:var(--acc
     <div class="donate-info">
       <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png" alt="USDC" loading="lazy" referrerpolicy="no-referrer">
       <div>
-        <div class="donate-title">Apoie o desenvolvedor</div>
-        <div class="donate-sub">Doação em <b>USDC</b> · Endereço EVM (<b>Polygon, Base, BNB, Arbitrum, ETH</b>)</div>
+        <div class="donate-title">Apoie o desenvolvedor <svg class="donate-coffee" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg></div>
+        <div class="donate-sub">Doação · Endereço EVM (<b>Polygon, Base, BNB, Arbitrum, ETH</b>)</div>
       </div>
     </div>
     <div class="donate-box">
@@ -366,7 +466,10 @@ input:focus-visible,select:focus-visible{outline-offset:0;border-color:var(--acc
       <div class="donate-qr" id="donateQr" role="img" aria-label="QR Code para doação em endereço EVM (Polygon, Base, BNB, Arbitrum, ETH)"></div>
     </div>
   </section>
-  <footer>Dados: API pública Aave v3 · API pública Morpho · API pública Venus · API pública Kamino · Blockscout, Jupiter &amp; RPC on-chain · DefiLlama · TradingView.<br>Painel informativo: não é aconselhamento financeiro. Os dados vêm de terceiros e podem estar atrasados ou incorretos — confirme antes de tomar decisões.</footer>
+  <footer>
+    <div>Dados: API pública Aave v3 · API pública Morpho · API pública Venus · API pública Kamino · Uniswap v3 on-chain · Blockscout, Jupiter &amp; RPC on-chain · DefiLlama · TradingView.<br>Painel informativo: não é aconselhamento financeiro. Os dados vêm de terceiros e podem estar atrasados ou incorretos — confirme antes de tomar decisões.</div>
+    <div id="visitorWrap" hidden><span class="visit-box" id="visitorBadge" title="Contador de visitas do Monitor DeFi"><span class="visit-dot"></span><span>Visitantes: <b id="visitorCount">…</b></span></span></div>
+  </footer>
 </div>
 
 <script>
@@ -401,6 +504,27 @@ const sameAddr = (a,b) => (isSolAddr(a) || isSolAddr(b)) ? String(a||'').trim() 
 const pcoin = (cid, addr) => LLAMA_CHAIN[cid] && addr ? `${LLAMA_CHAIN[cid]}:${cid===SOL_CID ? String(addr) : String(addr).toLowerCase()}` : null;
 
 /* ---------------------------------------------------------------------------
+   v2.5.2  Backup completo (Exportar/Importar JSON) agora inclui contas locais (login, senha criptografada,
+           carteiras, Histórico de Avisos e preferências), com atalhos também no modal de conta local.
+   v2.5.1  Adiciona simulação de Pegar Emprestado e botão Ocultar/Mostrar no simulador de HF em Posições.
+   v2.5.0  Adiciona simulador interativo de HF na seção Posições com campos para Adicionar Colateral
+           (por ativo e valor em USD) e Pagar Dívida (em USD), exibindo o novo HF em tempo real.
+   v2.4.4  Ao ativar Alertas no modo "Auto: Manual", altera automaticamente para "Auto: 1 min".
+   v2.4.3  Inclui o Histórico de Avisos (avisos salvos) no backup Exportar/Importar JSON e na migração ao criar conta.
+   v2.4.2  Adiciona ícone de xícara de café ao lado de "Apoie o desenvolvedor".
+   v2.4.1  Exibe o contador de Visitantes e Acessos no rodapé somente para usuários conectados a uma conta.
+   v2.4.0  Adiciona sistema local de cadastro, login e senha salvo no navegador (com perfis separados de
+           carteiras e histórico de avisos), mantendo acesso livre sem necessidade de cadastro.
+   v2.3.1  Adiciona contador de visitantes no rodapé (visitantes únicos e total de acessos).
+   v2.3.0  Suporte a posições de liquidez (LP) na Uniswap v3 (Ethereum, Arbitrum, Polygon, Base, Optimism,
+           BNB Chain, Avalanche e Celo): leitura on-chain de pools, faixa de preço (In-Range / Out-of-Range),
+           liquidez em cada token e taxas acumuladas (unclaimed fees).
+   v2.2.4  Adiciona campo de Avisos Salvos (armazenando todos os avisos de HF/liquidação e movimentação)
+           com botão para Ocultar e Visualizar os avisos.
+   v2.2.3  Pop-up de aviso permanece aberto na tela até que o usuário clique no botão (×) para fechar.
+   v2.2.2  Corrige pop-ups de alerta de HF/liquidação e de movimentação na carteira para dispararem
+           repetidamente sem precisar atualizar a página com F5 (tag única, pop-up na tela e RPC em tempo real).
+   v2.2.1  Cabeçalho com botões alinhados ao título, ajuste no texto de doação e linha do Dólar simplificada.
    v2.2.0  Suporte completo à Kamino Finance (Solana) e carteiras Solana (SOL + tokens SPL).
    v2.1.8  Cabeçalho: subtítulo simplificado para "Aave + Morpho + Venus + carteira".
    v2.1.7  Conteúdo volta a ficar mais acima: painel de movimentações vira 1 linha discreta (só vira cartão
@@ -427,7 +551,7 @@ const pcoin = (cid, addr) => LLAMA_CHAIN[cid] && addr ? `${LLAMA_CHAIN[cid]}:${c
    v2.0.0  Pacote de melhorias: limpa marcações residuais do HTML, adiciona
    v1.1.1  Versão base recebida para revisão.
    --------------------------------------------------------------------------- */
-const APP_VERSION = 'v2.2.0';
+const APP_VERSION = 'v2.5.2';
 function syncVersionBadge(){
   const el = document.getElementById('appVersion');
   if(el) el.textContent = APP_VERSION;
@@ -470,6 +594,58 @@ function applyAutoRefresh(mins){
 
 let NOTIF_ON = false;
 let LAST_ALERT_SIG = '', LAST_ALERT_TS = 0;
+let SUPPRESS_LIQ_RENDER = false;
+let NOTIF_SEQ = 0;
+const ACTIVE_OS_NOTIFS = {};
+const ACTIVE_POPUP_TIMERS = {};
+let SHARED_AUDIO_CTX = null;
+
+function ensureAudioCtx(){
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return null;
+    if(!SHARED_AUDIO_CTX || SHARED_AUDIO_CTX.state === 'closed') SHARED_AUDIO_CTX = new Ctx();
+    if(SHARED_AUDIO_CTX.state === 'suspended') SHARED_AUDIO_CTX.resume().catch(()=>{});
+    return SHARED_AUDIO_CTX;
+  }catch(_e){ return null; }
+}
+document.addEventListener('click', () => { if(NOTIF_ON) ensureAudioCtx(); }, {passive:true});
+
+function dismissAlertPopup(kind){
+  const host = document.getElementById('popupToastHost');
+  const old = host?.querySelector(`.popup-toast[data-kind="${kind}"]`);
+  if(old) old.remove();
+}
+
+function showAlertPopup(kind, title, lines){
+  const host = document.getElementById('popupToastHost');
+  if(!host) return;
+  dismissAlertPopup(kind);
+  const box = document.createElement('div');
+  box.className = `popup-toast ${kind}`;
+  box.dataset.kind = kind;
+  box.setAttribute('role', 'alert');
+  const bodyHtml = (Array.isArray(lines) ? lines : [lines]).filter(Boolean).map(l => `<div class="priv">${esc(l)}</div>`).join('');
+  box.innerHTML = `<div class="popup-head"><span class="popup-title">${esc(title)}</span><button type="button" class="popup-close" aria-label="Fechar aviso" title="Fechar">×</button></div><div class="popup-body">${bodyHtml}</div>`;
+  const closeBtn = box.querySelector('.popup-close');
+  if(closeBtn) closeBtn.onclick = () => dismissAlertPopup(kind);
+  host.appendChild(box);
+}
+
+function sendBrowserNotif(kind, title, body){
+  if(typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  try{
+    if(ACTIVE_OS_NOTIFS[kind]){
+      try{ ACTIVE_OS_NOTIFS[kind].close(); }catch(_e){}
+      delete ACTIVE_OS_NOTIFS[kind];
+    }
+    const tag = `monitor-defi-${kind}-${Date.now()}-${++NOTIF_SEQ}`;
+    const n = new Notification(title, {body, tag, requireInteraction:true});
+    ACTIVE_OS_NOTIFS[kind] = n;
+    n.onclick = () => { try{ window.focus(); n.close(); }catch(_e){} };
+  }catch(_e){}
+}
+
 function applyNotif(on, requestPerm){
   NOTIF_ON = !!on;
   const btn = $('#notifBtn');
@@ -480,18 +656,24 @@ function applyNotif(on, requestPerm){
       ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Alertas ON'
       : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Alertas';
   }
-  if(NOTIF_ON && requestPerm && typeof Notification !== 'undefined' && Notification.permission === 'default'){
-    try{ Notification.requestPermission().catch(()=>{}); }catch(_e){}
+  if(NOTIF_ON){
+    ensureAudioCtx();
+    if(requestPerm && typeof Notification !== 'undefined' && Notification.permission === 'default'){
+      try{ Notification.requestPermission().catch(()=>{}); }catch(_e){}
+    }
   }
   try{ localStorage.setItem('monitor_defi_notif', NOTIF_ON ? '1' : '0'); }catch(e){}
-  if(NOTIF_ON && requestPerm && AUTO_MIN === 0) applyAutoRefresh(5);   // alerta de movimentação precisa verificar sozinho
+  if(NOTIF_ON && requestPerm && AUTO_MIN === 0) applyAutoRefresh(1);   // alerta de movimentação precisa verificar sozinho
   renderMoves();
+  if(NOTIF_ON && requestPerm && STATE){
+    LAST_ALERT_SIG = ''; LAST_ALERT_TS = 0;
+    renderLiqAlert();
+  }
 }
 function playAlertTone(){
   try{
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if(!Ctx) return;
-    const ctx = new Ctx();
+    const ctx = ensureAudioCtx();
+    if(!ctx) return;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
@@ -501,24 +683,69 @@ function playAlertTone(){
     gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
     osc.connect(gain); gain.connect(ctx.destination);
     osc.start(); osc.stop(ctx.currentTime + 0.36);
-    setTimeout(()=>{ try{ ctx.close(); }catch(_e){} }, 500);
   }catch(_e){}
 }
-function triggerDangerAlert(liqs){
-  if(!NOTIF_ON || !liqs.length) return;
-  const sig = liqs.map(l=>`${l.label}:${l.v?l.v.toFixed(0):'hf'}`).join('|');
+const AUTH_USERS_KEY = 'monitor_defi_local_users';
+const AUTH_SESSION_KEY = 'monitor_defi_local_session';
+let CURRENT_USER = null;
+function scopedKey(base){
+  return CURRENT_USER && CURRENT_USER.id ? `${base}_u_${CURRENT_USER.id}` : base;
+}
+
+const SAVED_ALERTS_KEY = 'monitor_defi_saved_alerts';
+const ALERTS_VIS_KEY = 'monitor_defi_alerts_vis';
+let SAVED_ALERTS = [];
+let ALERTS_VISIBLE = true;
+function loadSavedAlertsState(){
+  SAVED_ALERTS = [];
+  ALERTS_VISIBLE = true;
+  try{
+    const rawAlerts = JSON.parse(localStorage.getItem(scopedKey(SAVED_ALERTS_KEY)) || '[]');
+    if(Array.isArray(rawAlerts)) SAVED_ALERTS = rawAlerts.slice(0, 100);
+    const visPref = localStorage.getItem(scopedKey(ALERTS_VIS_KEY));
+    if(visPref === '0') ALERTS_VISIBLE = false;
+  }catch(_e){}
+}
+loadSavedAlertsState();
+
+function persistSavedAlerts(){
+  try{ localStorage.setItem(scopedKey(SAVED_ALERTS_KEY), JSON.stringify(SAVED_ALERTS)); }catch(_e){}
+}
+function setAlertsVisible(vis){
+  ALERTS_VISIBLE = !!vis;
+  try{ localStorage.setItem(scopedKey(ALERTS_VIS_KEY), ALERTS_VISIBLE ? '1' : '0'); }catch(_e){}
+  renderMoves();
+}
+function addSavedAlerts(items){
+  if(!Array.isArray(items) || !items.length) return;
   const now = Date.now();
-  if(sig === LAST_ALERT_SIG && now - LAST_ALERT_TS < 300000) return;
+  const mapped = items.map((it, idx) => ({
+    id: `${now}-${idx}-${Math.random().toString(36).slice(2,7)}`,
+    ts: it.ts || now,
+    ...it
+  }));
+  SAVED_ALERTS = mapped.concat(SAVED_ALERTS).slice(0, 100);
+  persistSavedAlerts();
+  renderMoves();
+}
+
+function triggerDangerAlert(liqs){
+  if(!liqs.length) return;
+  const sig = liqs.map(l=>`${l.label}:${l.v?l.v.toFixed(0):'hf'}:${l.hf!=null&&isFinite(l.hf)?l.hf.toFixed(2):''}:${l.dropRatio!=null?l.dropRatio.toFixed(3):''}`).join('|');
+  const now = Date.now();
+  if(sig === LAST_ALERT_SIG && now - LAST_ALERT_TS < 60000) return;
   LAST_ALERT_SIG = sig; LAST_ALERT_TS = now;
+  const lines = liqs.slice(0, 3).map(l => `${l.label}${l.v ? ` · Liquidação em ${l.asset||'BTC'} ${fmtUsd(l.v,2)}` : ''}${l.hf != null && isFinite(l.hf) ? ` · HF ${hfTxt(l.hf)}` : ''}`);
+  addSavedAlerts(liqs.map(l => ({
+    dir: 'hf',
+    label: l.label,
+    text: `${l.label}${l.v ? ` · Liquidação em ${l.asset||'BTC'} ${fmtUsd(l.v,2)}` : ''}${l.hf != null && isFinite(l.hf) ? ` · HF ${hfTxt(l.hf)}` : ''}${l.dropRatio != null && l.dropRatio > 0 ? ` (-${fmtPct(l.dropRatio,1)})` : ''}`,
+    ts: now
+  })));
+  showAlertPopup('hf', '▲ Alerta Crítico de HF / Liquidação', lines);
+  if(!NOTIF_ON) return;
   playAlertTone();
-  if(typeof Notification !== 'undefined' && Notification.permission === 'granted'){
-    try{
-      const top = liqs[0];
-      new Notification('Monitor DeFi · Alerta Crítico de Liquidação', {
-        body: `${top.label}${top.v ? ` · Liquidação em ${top.asset||'BTC'} ${fmtUsd(top.v,2)}` : ''}${top.hf ? ` · HF ${hfTxt(top.hf)}` : ''}`
-      });
-    }catch(_e){}
-  }
+  sendBrowserNotif('hf', 'Monitor DeFi · Alerta Crítico de Liquidação', lines.join('\n'));
 }
 
 /* ---------------------------------------------------------------------------
@@ -530,7 +757,11 @@ const MOVE_MIN_USD = 2;        // ignora variações menores (poeira, rebase de 
 const MOVE_MIN_REL = 0.0002;   // e variações menores que 0,02% do saldo anterior
 const MOVE_KEY = 'monitor_defi_snap';
 let MOVE_SNAP = null, MOVE_BUSY = false, MOVES = [], MOVE_INFO = null, LAST_LOAD_TS = 0;
-try{ MOVE_SNAP = JSON.parse(localStorage.getItem(MOVE_KEY) || 'null'); }catch(_e){}
+function loadMoveSnapState(){
+  MOVE_SNAP = null; MOVES = []; MOVE_INFO = null;
+  try{ MOVE_SNAP = JSON.parse(localStorage.getItem(scopedKey(MOVE_KEY)) || 'null'); }catch(_e){}
+}
+loadMoveSnapState();
 
 function takeMoveSnap(w){
   const e = {};
@@ -549,7 +780,7 @@ async function moveCheckBalances(w, items){
     const solMap = await fetchSolBalancesMap(w.addr);
     for(const [k,p] of items){
       if(!solMap) { out.set(k, null); continue; }
-      const key = p.a === 'native' ? 'SOL' : p.a;
+      const key = p.a === 'native' ? 'native' : p.a;
       out.set(k, solMap.has(key) ? solMap.get(key) : 0);
     }
     return out;
@@ -582,17 +813,14 @@ async function detectMoves(wallets){
     for(const w of wallets){
       const cur = takeMoveSnap(w), prev = prevAll[w.addr];
       if(!prev || !Object.keys(prev).length){ next[w.addr] = cur; first = true; continue; }   // primeira leitura: só registra a base
-      const fail = new Set(w.holdFail || []);              // rede com leitura incompleta: não compara
       const base = {}, gone = [];
-      for(const [k,p] of Object.entries(prev)) if(fail.has(p.c)) base[k] = p;
       for(const [k,c] of Object.entries(cur)){
-        if(fail.has(c.c)) continue;
         base[k] = c;
         const before = prev[k] ? prev[k].n : 0, d = c.n - before;
         if(big(d, c.p, before)) push(w, d > 0 ? 'in' : 'out', c, Math.abs(d));
       }
       for(const [k,p] of Object.entries(prev)){
-        if(fail.has(p.c) || cur[k] || p.n * p.p < MOVE_MIN_USD) continue;
+        if(cur[k] || p.n * p.p < MOVE_MIN_USD) continue;
         gone.push([k,p]);                                  // sumiu da leitura: confirma na rede antes de avisar
       }
       if(gone.length){
@@ -602,13 +830,13 @@ async function detectMoves(wallets){
           if(a == null){ base[k] = p; continue; }          // sem confirmação: tenta de novo na próxima leitura
           if(a > 0) base[k] = {...p, n:a};
           const d = a - p.n;
-          if(big(d, p.p, p.n)) push(w, 'out', p, Math.abs(d));
+          if(big(d, p.p, p.n)) push(w, d > 0 ? 'in' : 'out', p, Math.abs(d));
         }
       }
       next[w.addr] = base;
     }
     MOVE_SNAP = next;
-    try{ localStorage.setItem(MOVE_KEY, JSON.stringify(next)); }catch(_e){}
+    try{ localStorage.setItem(scopedKey(MOVE_KEY), JSON.stringify(next)); }catch(_e){}
     MOVE_INFO = {ts:Date.now(), n:Object.values(next).reduce((a,x) => a + Object.keys(x).length, 0), first};
     events.sort((a,b) => b.usd - a.usd);
     if(events.length) notifyMoves(events); else renderMoves();
@@ -618,59 +846,92 @@ const moveTxt = e => `${e.dir === 'in' ? '+' : '-'}${fmtNum(e.amt,4)} ${e.sym} (
 function notifyMoves(events){
   const now = Date.now();
   MOVES = events.map(e => ({...e, ts:now})).concat(MOVES).slice(0, 30);
-  renderMoves();
+  addSavedAlerts(events.map(e => ({...e, ts:now})));
+  const ins = events.filter(e => e.dir === 'in').length, outs = events.length - ins;
+  const title = outs === 0 ? 'Monitor DeFi · Entrada na carteira' : ins === 0 ? 'Monitor DeFi · Saída da carteira' : 'Monitor DeFi · Movimentação na carteira';
+  const line = e => PRIVACY ? `${wName(e.addr)} · ${e.dir === 'in' ? 'entrada' : 'saída'} de ${e.sym}` : `${wName(e.addr)} · ${moveTxt(e)} ≈ ${fmtUsd(e.usd,2)}`;
+  const lines = events.slice(0, 3).map(line);
+  if(events.length > 3) lines.push(`+${events.length - 3} movimentações`);
+  showAlertPopup('move', title, lines);
   if(!NOTIF_ON) return;
   playAlertTone();
-  if(typeof Notification !== 'undefined' && Notification.permission === 'granted'){
-    try{
-      const ins = events.filter(e => e.dir === 'in').length, outs = events.length - ins;
-      const title = outs === 0 ? 'Monitor DeFi · Entrada na carteira' : ins === 0 ? 'Monitor DeFi · Saída da carteira' : 'Monitor DeFi · Movimentação na carteira';
-      const line = e => PRIVACY ? `${wName(e.addr)} · ${e.dir === 'in' ? 'entrada' : 'saída'} de ${e.sym}` : `${wName(e.addr)} · ${moveTxt(e)} ≈ ${fmtUsd(e.usd,2)}`;
-      const body = events.slice(0,3).map(line).join('\n') + (events.length > 3 ? `\n+${events.length - 3} movimentações` : '');
-      new Notification(title, {body, tag:'monitor-defi-moves'});
-    }catch(_e){}
-  }
+  sendBrowserNotif('move', title, lines.join('\n'));
 }
 function renderMoves(){
   const el = $('#moveAlert'); if(!el) return;
-  if(!MOVES.length && !WALLETS.length){ el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
-  const hm = ts => new Date(ts).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
-  const rows = MOVES.map(m =>
-    `<div class="mv ${m.dir}"><span class="mv-tag">${m.dir === 'in' ? '↓ Entrada' : '↑ Saída'}</span>`
-    + `<span class="mv-main priv"><b>${esc(moveTxt(m))}</b></span><span class="mv-usd priv">≈ ${fmtUsd(m.usd,2)}</span>`
-    + `<span class="mv-meta">${wNameH(m.addr)} · ${hm(m.ts)}</span></div>`).join('');
-  // Sempre 2 linhas de status (uma linha cada): o painel só cresce quando chega uma movimentação de verdade.
+  const hm = ts => new Date(ts).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+  const hmShort = ts => new Date(ts).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+  const total = SAVED_ALERTS.length;
+  el.classList.toggle('has-alerts', total > 0);
+  el.classList.toggle('collapsed', !ALERTS_VISIBLE);
   const n = MOVE_INFO ? MOVE_INFO.n : 0, ativos = `${n} ${n === 1 ? 'ativo' : 'ativos'}`;
-  const st = !MOVE_INFO ? 'Aguardando a primeira leitura…'
-    : MOVE_INFO.first && !MOVES.length ? `${ativos} · base registrada às ${hm(MOVE_INFO.ts)}`
-    : `${ativos} · verificado às ${hm(MOVE_INFO.ts)}${MOVES.length ? '' : ' · sem movimentações'}`;
-  const tip = AUTO_MIN === 0 ? 'Escolha 1 ou 5 min em “Auto” para verificar sozinho.'
-    : !NOTIF_ON ? 'Ligue “Alertas” para ter som e notificação.'
-    : `Avisa entradas e saídas acima de US$ ${MOVE_MIN_USD}.`;
-  const idle = !MOVES.length;
-  el.classList.toggle('idle', idle);
-  if(idle){
-    const brief = AUTO_MIN === 0 ? 'Monitor de entradas/saídas parado: ative “Auto” (1 ou 5 min)' : `${st}${NOTIF_ON ? '' : ' · Alertas desligado'}`;
-    el.innerHTML = `<div class="mv-idle" title="${esc(st + ' · ' + tip)}">${esc(brief)}</div>`;
-    return;
-  }
-  el.innerHTML = `<div class="mv-head"><b>Movimentações na carteira</b><button type="button" class="ghost mv-clear" id="mvClear"${MOVES.length ? '' : ' style="visibility:hidden" tabindex="-1" aria-hidden="true"'}>Limpar</button></div>`
-    + rows + `<div class="mv-status">${st}</div><div class="mv-status">${tip}</div>`;
-  const b = $('#mvClear'); if(b) b.onclick = () => { MOVES = []; renderMoves(); };
+  const st = !MOVE_INFO ? (WALLETS.length ? 'Aguardando leitura…' : 'Nenhuma carteira carregada')
+    : MOVE_INFO.first && !total ? `${ativos} · base registrada às ${hmShort(MOVE_INFO.ts)}`
+    : `${ativos} · verificado às ${hmShort(MOVE_INFO.ts)}`;
+  const tip = AUTO_MIN === 0 ? 'Escolha 1 ou 5 min em “Auto” para monitorar sozinho.'
+    : !NOTIF_ON ? 'Ligue “Alertas” para som e notificação.'
+    : `Salva alertas de HF/liquidação e movimentações acima de US$ ${MOVE_MIN_USD}.`;
+  const eyeIcon = ALERTS_VISIBLE
+    ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const toggleLbl = ALERTS_VISIBLE ? 'Ocultar avisos' : `Visualizar avisos (${total})`;
+
+  const rows = SAVED_ALERTS.map(m => {
+    if(m.dir === 'hf'){
+      return `<div class="mv hf"><span class="mv-tag">▲ HF / Liquidação</span>`
+        + `<span class="mv-main priv"><b>${esc(m.text || m.label || 'Alerta crítico')}</b></span>`
+        + `<span class="mv-meta">${hm(m.ts)}</span>`
+        + `<button type="button" class="mv-del" data-id="${esc(m.id)}" title="Remover este aviso" aria-label="Remover aviso">×</button></div>`;
+    }
+    return `<div class="mv ${m.dir === 'in' ? 'in' : 'out'}"><span class="mv-tag">${m.dir === 'in' ? '↓ Entrada' : '↑ Saída'}</span>`
+      + `<span class="mv-main priv"><b>${esc(moveTxt(m))}</b></span><span class="mv-usd priv">≈ ${fmtUsd(m.usd,2)}</span>`
+      + `<span class="mv-meta">${m.addr ? wNameH(m.addr) + ' · ' : ''}${hm(m.ts)}</span>`
+      + `<button type="button" class="mv-del" data-id="${esc(m.id)}" title="Remover este aviso" aria-label="Remover aviso">×</button></div>`;
+  }).join('');
+
+  const listHtml = !ALERTS_VISIBLE ? ''
+    : (total
+        ? `<div class="mv-list">${rows}</div><div class="mv-status">${esc(st)} · ${esc(tip)}</div>`
+        : `<div class="mv-empty">Nenhum aviso salvo até o momento. (${esc(st)} · ${esc(tip)})</div>`);
+
+  el.innerHTML = `<div class="mv-head">
+      <div class="mv-title-wrap">
+        <b>Histórico de Avisos</b>
+        <span class="mv-count">${total} ${total === 1 ? 'salvo' : 'salvos'}</span>
+        ${!ALERTS_VISIBLE ? `<span class="hint">${esc(st)}</span>` : ''}
+      </div>
+      <div class="mv-actions">
+        <button type="button" class="ghost mv-btn ${!ALERTS_VISIBLE && total ? 'on' : ''}" id="mvToggleVis" aria-expanded="${ALERTS_VISIBLE}">${eyeIcon} ${esc(toggleLbl)}</button>
+        ${ALERTS_VISIBLE && total ? `<button type="button" class="ghost mv-btn" id="mvClear" title="Apagar todos os avisos salvos">Limpar tudo</button>` : ''}
+      </div>
+    </div>${listHtml}`;
+
+  const tBtn = $('#mvToggleVis');
+  if(tBtn) tBtn.onclick = () => setAlertsVisible(!ALERTS_VISIBLE);
+  const cBtn = $('#mvClear');
+  if(cBtn) cBtn.onclick = () => { SAVED_ALERTS = []; MOVES = []; persistSavedAlerts(); renderMoves(); };
+  el.querySelectorAll('.mv-del').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.id;
+      SAVED_ALERTS = SAVED_ALERTS.filter(x => x.id !== id);
+      persistSavedAlerts();
+      renderMoves();
+    };
+  });
 }
 
-let PROTO_STATUS = {aave:null, morpho:null, venus:null, kamino:null};
+let PROTO_STATUS = {aave:null, morpho:null, venus:null, kamino:null, uniswap:null};
 function renderProtoStatus(){
   const el = $('#protoStatus'); if(!el) return;
-  if(!STATE){ el.innerHTML = '<span class="hint">Protocolos: Aave v3 · Morpho · Venus · Kamino</span>'; return; }
+  if(!STATE){ el.innerHTML = '<span class="hint">Protocolos: Aave v3 · Morpho · Venus · Kamino · Uniswap v3</span>'; return; }
   const item = (name, st) => {
     const cls = st === true ? 'ok' : st === false ? 'err' : '';
     const mark = st === true ? '✓' : st === false ? '!' : '…';
     const title = st === false ? `Falha parcial ao consultar ${name}` : `${name} consultado com sucesso`;
     return `<span class="proto-pill ${cls}" title="${esc(title)}">${esc(name)} ${mark}</span>`;
   };
-  el.innerHTML = item('Aave v3', PROTO_STATUS.aave) + item('Morpho', PROTO_STATUS.morpho) + item('Venus', PROTO_STATUS.venus) + item('Kamino', PROTO_STATUS.kamino);
+  el.innerHTML = item('Aave v3', PROTO_STATUS.aave) + item('Morpho', PROTO_STATUS.morpho) + item('Venus', PROTO_STATUS.venus) + item('Kamino', PROTO_STATUS.kamino) + item('Uniswap v3', PROTO_STATUS.uniswap);
 }
 
 let THEME = 'dark';
@@ -701,8 +962,7 @@ function fxLine(){
   const el = document.getElementById('fxLine'); if(!el) return;
   if(!USD_BRL){ el.innerHTML = '<span class="hint">Dólar: buscando cotação…</span>'; return; }
   el.innerHTML = `<label>Dólar (R$)</label><b>${USD_BRL.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4})}</b>`
-    + (FX_PCT!=null ? ` ${sgnPct(FX_PCT)} <span class="hint">no dia</span>` : '')
-    + ` <span class="hint">· ${FX_SRC} · ${new Date(FX_TS).toLocaleTimeString('pt-BR')} · atualização manual</span>`;
+    + (FX_PCT!=null ? ` ${sgnPct(FX_PCT)} <span class="hint">no dia</span>` : '');
 }
 const fmtBrl = (v,d=2) => (v<0?'-':'') + 'R$ ' + Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 function valBlock(usd){
@@ -899,22 +1159,23 @@ function setWbtc(val){
 }
 
 async function fetchT(url, opts={}, ms=9000){
+  const reqOpts = {cache:'no-store', ...opts};
   if(typeof AbortController !== 'undefined'){
     const ac = new AbortController();
     const t = setTimeout(()=>ac.abort(), ms);
     try{
-      return await fetch(url, {...opts, signal:ac.signal});
+      return await fetch(url, {...reqOpts, signal:ac.signal});
     }catch(e){
       if(e && e.name === 'DataCloneError'){
         clearTimeout(t);
-        return await Promise.race([fetch(url, opts), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), ms))]);
+        return await Promise.race([fetch(url, reqOpts), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), ms))]);
       }
       throw e;
     }finally{
       clearTimeout(t);
     }
   }
-  return await Promise.race([fetch(url, opts), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), ms))]);
+  return await Promise.race([fetch(url, reqOpts), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), ms))]);
 }
 async function gql(query, variables={}){
   for(let i=0;i<2;i++){
@@ -1425,19 +1686,303 @@ function applyMorphoData(w, d){
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Uniswap v3 (NonfungiblePositionManager) — leitura direta on-chain via RPC
+   --------------------------------------------------------------------------- */
+const UNIV3_NPM = {
+  1: '0xc36442b4a4522e871399cd717abdd847ab11fe88',
+  10: '0xc36442b4a4522e871399cd717abdd847ab11fe88',
+  137: '0xc36442b4a4522e871399cd717abdd847ab11fe88',
+  42161: '0xc36442b4a4522e871399cd717abdd847ab11fe88',
+  8453: '0x03a520b32c04bf3beef7beb72e919cf822ed34f1',
+  56: '0x7b8a01b39d58278b5de7e48c8449c9f4f5170613',
+  43114: '0x655c406ebfa14ee2006250925e54ec43ad184f8b',
+  42220: '0x3d79edaabc0eab6f08ed885c05fc0b014290d95a'
+};
+const UNIV3_FACTORY = {
+  1: '0x1f98431c8ad98523631ae4a59f267346ea31f984',
+  10: '0x1f98431c8ad98523631ae4a59f267346ea31f984',
+  137: '0x1f98431c8ad98523631ae4a59f267346ea31f984',
+  42161: '0x1f98431c8ad98523631ae4a59f267346ea31f984',
+  8453: '0x33128a8fc17869897dce68ed026d694621f6fdfd',
+  56: '0xdb1d10011ad0ff90774d0c6bb92e5c5c8b4461f7',
+  43114: '0x740b1c1de25031c31ff4fc9a62f554a55cd1bad8',
+  42220: '0xafe208a311b21f13ef87e33a90049fcae17a75de'
+};
+const UNIV3_SEL = {
+  balanceOf: '0x70a08231',
+  tokenOfOwnerByIndex: '0x2f745c59',
+  positions: '0x99fbab88',
+  collect: '0xfc6f7865',
+  getPool: '0x1698ee82',
+  slot0: '0x3850c7bd'
+};
+const Q96_BI = 1n << 96n;
+function decodeInt24Word(wordHex){
+  try{
+    const v = Number(BigInt('0x' + wordHex) & 0xffffffn);
+    return v >= 0x800000 ? v - 0x1000000 : v;
+  }catch(_e){ return 0; }
+}
+function tickToSqrtRatioX96(tick){
+  const ratio = Math.pow(1.0001, tick / 2) * Math.pow(2, 96);
+  if(!isFinite(ratio) || ratio <= 0) return 0n;
+  return BigInt(Math.floor(ratio));
+}
+function calcUniV3Amounts(L, sqrtP, tickCur, tickLower, tickUpper, dec0, dec1){
+  if(!(L > 0n) || !(sqrtP > 0n)) return {amt0:0, amt1:0};
+  const sqrtA = tickToSqrtRatioX96(tickLower);
+  const sqrtB = tickToSqrtRatioX96(tickUpper);
+  if(!(sqrtA > 0n) || !(sqrtB > 0n)) return {amt0:0, amt1:0};
+  let raw0 = 0n, raw1 = 0n;
+  if(tickCur < tickLower){
+    raw0 = (L * Q96_BI * (sqrtB - sqrtA)) / (sqrtB * sqrtA);
+  }else if(tickCur < tickUpper){
+    raw0 = (L * Q96_BI * (sqrtB - sqrtP)) / (sqrtB * sqrtP);
+    raw1 = (L * (sqrtP - sqrtA)) / Q96_BI;
+  }else{
+    raw1 = (L * (sqrtB - sqrtA)) / Q96_BI;
+  }
+  return {
+    amt0: Number(raw0) / 10**dec0,
+    amt1: Number(raw1) / 10**dec1
+  };
+}
+function knownTokenMeta(cid, addr){
+  const a = String(addr || '').toLowerCase();
+  const ex = (EXTRA_TOKENS[cid] || []).find(t => t.a.toLowerCase() === a);
+  if(ex) return {sym:ex.s, dec:ex.d};
+  return null;
+}
+
+async function fetchUniswapV3Data(u){
+  if(!isEvmAddr(u)) return Object.assign([], {ok:true});
+  const padU = u.toLowerCase().replace('0x','').padStart(64,'0');
+  const cids = Object.keys(UNIV3_NPM).map(Number);
+  let okCount = 0;
+  const MAX_UINT128_HEX = '00000000000000000000000000000000ffffffffffffffffffffffffffffffff';
+
+  const perChain = await pool(cids, 8, async cid => {
+    const npm = UNIV3_NPM[cid];
+    const factory = UNIV3_FACTORY[cid];
+    try{
+      const bRes = await rpcBatch(cid, [{method:'eth_call', params:[{to:npm, data:UNIV3_SEL.balanceOf + padU}, 'latest']}]);
+      if(!bRes || typeof bRes[0] !== 'string' || !bRes[0].startsWith('0x')) return null;
+      okCount++;
+      const count = Math.min(25, Number(BigInt(bRes[0] === '0x' ? '0x0' : bRes[0])));
+      if(!(count > 0)) return [];
+
+      const idReqs = [];
+      for(let i = 0; i < count; i++){
+        idReqs.push({method:'eth_call', params:[{to:npm, data:UNIV3_SEL.tokenOfOwnerByIndex + padU + i.toString(16).padStart(64,'0')}, 'latest']});
+      }
+      const idRes = await rpcBatch(cid, idReqs);
+      if(!idRes) return [];
+      const tokenIds = idRes
+        .map(h => (typeof h === 'string' && /^0x[0-9a-f]+$/i.test(h)) ? BigInt(h) : null)
+        .filter(v => v != null);
+      if(!tokenIds.length) return [];
+
+      const posReqs = [];
+      for(const tid of tokenIds){
+        const tidHex = tid.toString(16).padStart(64,'0');
+        posReqs.push({method:'eth_call', params:[{to:npm, data:UNIV3_SEL.positions + tidHex}, 'latest']});
+        posReqs.push({method:'eth_call', params:[{from:u, to:npm, data:UNIV3_SEL.collect + tidHex + padU + MAX_UINT128_HEX + MAX_UINT128_HEX}, 'latest']});
+      }
+      const posRes = await rpcBatch(cid, posReqs) || [];
+      const activePos = [];
+      const poolKeys = new Map();
+      const unknownToks = new Set();
+
+      tokenIds.forEach((tid, idx) => {
+        const pHex = posRes[idx * 2];
+        const cHex = posRes[idx * 2 + 1];
+        if(typeof pHex !== 'string' || !pHex.startsWith('0x') || pHex.length < 2 + 64 * 12) return;
+        const raw = pHex.slice(2);
+        const word = i => raw.slice(i * 64, (i + 1) * 64);
+        const token0 = '0x' + word(2).slice(24).toLowerCase();
+        const token1 = '0x' + word(3).slice(24).toLowerCase();
+        const fee = Number(BigInt('0x' + word(4)));
+        const tickLower = decodeInt24Word(word(5));
+        const tickUpper = decodeInt24Word(word(6));
+        const liquidity = BigInt('0x' + word(7));
+        let owed0 = BigInt('0x' + word(10));
+        let owed1 = BigInt('0x' + word(11));
+        if(typeof cHex === 'string' && cHex.startsWith('0x') && cHex.length >= 130){
+          try{
+            const cRaw = cHex.slice(2);
+            const c0 = BigInt('0x' + cRaw.slice(0, 64));
+            const c1 = BigInt('0x' + cRaw.slice(64, 128));
+            if(c0 > owed0) owed0 = c0;
+            if(c1 > owed1) owed1 = c1;
+          }catch(_e){}
+        }
+        if(liquidity === 0n && owed0 === 0n && owed1 === 0n) return;
+        const pk = `${token0}|${token1}|${fee}`;
+        if(!poolKeys.has(pk)) poolKeys.set(pk, {token0, token1, fee});
+        if(!knownTokenMeta(cid, token0)) unknownToks.add(token0);
+        if(!knownTokenMeta(cid, token1)) unknownToks.add(token1);
+        activePos.push({tid:tid.toString(), token0, token1, fee, tickLower, tickUpper, liquidity, owed0, owed1, pk});
+      });
+
+      if(!activePos.length) return [];
+
+      const pkList = [...poolKeys.entries()];
+      const unkList = [...unknownToks];
+      const auxReqs = [];
+      for(const [, pm] of pkList){
+        const d = UNIV3_SEL.getPool
+          + pm.token0.replace('0x','').padStart(64,'0')
+          + pm.token1.replace('0x','').padStart(64,'0')
+          + pm.fee.toString(16).padStart(64,'0');
+        auxReqs.push({method:'eth_call', params:[{to:factory, data:d}, 'latest']});
+      }
+      const tokMetaStart = auxReqs.length;
+      for(const tAddr of unkList){
+        auxReqs.push({method:'eth_call', params:[{to:tAddr, data:ERC20_SEL.symbol}, 'latest']});
+        auxReqs.push({method:'eth_call', params:[{to:tAddr, data:ERC20_SEL.decimals}, 'latest']});
+      }
+      const auxRes = await rpcBatch(cid, auxReqs) || [];
+      const tokMetaMap = new Map();
+      unkList.forEach((tAddr, idx) => {
+        const sym = decodeAbiString(auxRes[tokMetaStart + idx * 2]) || 'TOKEN';
+        const decVal = decodeAbiUint(auxRes[tokMetaStart + idx * 2 + 1]);
+        const dec = (decVal != null && decVal >= 0 && decVal <= 36) ? decVal : 18;
+        tokMetaMap.set(tAddr, {sym, dec});
+      });
+
+      const slotReqs = [];
+      const poolAddrByKey = new Map();
+      pkList.forEach(([pk], idx) => {
+        const r = auxRes[idx];
+        if(typeof r === 'string' && r.startsWith('0x') && r.length >= 66){
+          const pAddr = '0x' + r.slice(26, 66).toLowerCase();
+          if(!/^0x0+$/.test(pAddr)){
+            poolAddrByKey.set(pk, {pAddr, slotIdx:slotReqs.length});
+            slotReqs.push({method:'eth_call', params:[{to:pAddr, data:UNIV3_SEL.slot0}, 'latest']});
+          }
+        }
+      });
+      const slotRes = slotReqs.length ? (await rpcBatch(cid, slotReqs) || []) : [];
+
+      const outPos = [];
+      for(const p of activePos){
+        const pInfo = poolAddrByKey.get(p.pk);
+        if(!pInfo) continue;
+        const sHex = slotRes[pInfo.slotIdx];
+        if(typeof sHex !== 'string' || !sHex.startsWith('0x') || sHex.length < 130) continue;
+        const sRaw = sHex.slice(2);
+        const sqrtP = BigInt('0x' + sRaw.slice(0, 64));
+        const tickCur = decodeInt24Word(sRaw.slice(64, 128));
+        const m0 = knownTokenMeta(cid, p.token0) || tokMetaMap.get(p.token0) || {sym:'TOKEN0', dec:18};
+        const m1 = knownTokenMeta(cid, p.token1) || tokMetaMap.get(p.token1) || {sym:'TOKEN1', dec:18};
+        const {amt0, amt1} = calcUniV3Amounts(p.liquidity, sqrtP, tickCur, p.tickLower, p.tickUpper, m0.dec, m1.dec);
+        const fee0 = Number(p.owed0) / 10**m0.dec;
+        const fee1 = Number(p.owed1) / 10**m1.dec;
+        const decDiff = m0.dec - m1.dec;
+        const price0In1 = (Number(sqrtP) / Math.pow(2, 96)) ** 2 * Math.pow(10, decDiff);
+        const minP0In1 = Math.pow(1.0001, p.tickLower) * Math.pow(10, decDiff);
+        const maxP0In1 = Math.pow(1.0001, p.tickUpper) * Math.pow(10, decDiff);
+        const inRange = p.liquidity > 0n && tickCur >= p.tickLower && tickCur < p.tickUpper;
+        outPos.push({
+          cid,
+          tokenId: p.tid,
+          poolAddress: pInfo.pAddr,
+          fee: p.fee,
+          tickLower: p.tickLower,
+          tickUpper: p.tickUpper,
+          tickCur,
+          inRange,
+          hasLiquidity: p.liquidity > 0n,
+          token0: {addr:p.token0, sym:m0.sym, dec:m0.dec, amt:amt0, feeAmt:fee0, px:0},
+          token1: {addr:p.token1, sym:m1.sym, dec:m1.dec, amt:amt1, feeAmt:fee1, px:0},
+          price0In1,
+          minP0In1,
+          maxP0In1
+        });
+      }
+      return outPos;
+    }catch(_e){ return null; }
+  });
+
+  const allPos = perChain.filter(Array.isArray).flat();
+  if(allPos.length){
+    const llamaKeys = new Set();
+    for(const p of allPos){
+      const k0 = pcoin(p.cid, p.token0.addr);
+      const k1 = pcoin(p.cid, p.token1.addr);
+      if(k0) llamaKeys.add(k0);
+      if(k1) llamaKeys.add(k1);
+    }
+    const pxMap = {};
+    if(llamaKeys.size){
+      const chunk = [...llamaKeys];
+      try{
+        const j = await (await fetchT('https://coins.llama.fi/prices/current/' + chunk.join(','), {cache:'no-store'}, 6500)).json();
+        for(const [k, v] of Object.entries(j.coins || {})){
+          if(v && v.price > 0) pxMap[k.toLowerCase()] = +v.price;
+        }
+      }catch(_e){}
+    }
+    for(const p of allPos){
+      const k0 = (pcoin(p.cid, p.token0.addr) || '').toLowerCase();
+      const k1 = (pcoin(p.cid, p.token1.addr) || '').toLowerCase();
+      let p0 = pxMap[k0] || (isPureStable(p.token0.sym) ? 1 : 0);
+      let p1 = pxMap[k1] || (isPureStable(p.token1.sym) ? 1 : 0);
+      if(!p0 && p1 > 0 && p.price0In1 > 0) p0 = p1 * p.price0In1;
+      if(!p1 && p0 > 0 && p.price0In1 > 0) p1 = p0 / p.price0In1;
+      p.token0.px = p0;
+      p.token1.px = p1;
+    }
+  }
+  allPos.ok = okCount > 0;
+  return allPos;
+}
+
+function applyUniswapV3Data(w, uniData){
+  w.uniswap = [];
+  if(!Array.isArray(uniData)) return;
+  for(const p of uniData){
+    const tot0 = (p.token0.amt + p.token0.feeAmt) * (p.token0.px || 0);
+    const tot1 = (p.token1.amt + p.token1.feeAmt) * (p.token1.px || 0);
+    if(tot0 + tot1 < 0.25 && (p.token0.amt + p.token1.amt + p.token0.feeAmt + p.token1.feeAmt) <= 0) continue;
+    p.token0.icon = cmcLogoFor(p.token0.sym, p.cid, p.token0.addr);
+    p.token1.icon = cmcLogoFor(p.token1.sym, p.cid, p.token1.addr);
+    w.uniswap.push(p);
+  }
+}
+
+function uniPosStats(p){
+  const px0 = effPrice(p.token0.sym, p.token0.px || 0);
+  const px1 = effPrice(p.token1.sym, p.token1.px || 0);
+  const liq0Usd = p.token0.amt * px0;
+  const liq1Usd = p.token1.amt * px1;
+  const fee0Usd = p.token0.feeAmt * px0;
+  const fee1Usd = p.token1.feeAmt * px1;
+  return {
+    px0, px1,
+    liq0Usd, liq1Usd,
+    fee0Usd, fee1Usd,
+    liqUsd: liq0Usd + liq1Usd,
+    feeUsd: fee0Usd + fee1Usd,
+    totalUsd: liq0Usd + liq1Usd + fee0Usd + fee1Usd
+  };
+}
+
 async function loadWalletCore(u, chainIds){
   if(isSolAddr(u)){
     const kaRes = await fetchKaminoData(u).catch(e=>{ console.warn('kamino',e); return null; });
-    const w = {addr:u, isSol:true, markets:[], active:[], supplies:[], borrows:[], hold:[], holdFail:[], v3hold:[], aaveFail:false, morphoFail:false, venusFail:false, kaminoFail:!(kaRes && kaRes.ok), venusTokens:new Set()};
+    const w = {addr:u, isSol:true, markets:[], active:[], supplies:[], borrows:[], hold:[], holdFail:[], v3hold:[], uniswap:[], aaveFail:false, morphoFail:false, venusFail:false, kaminoFail:!(kaRes && kaRes.ok), uniswapFail:false, venusTokens:new Set()};
     applyKaminoData(w, kaRes);
     applyLogoOverrides([w]);
     return w;
   }
   let aaveFail = false;
-  const [mRes, moRes, veRes] = await Promise.all([
+  const [mRes, moRes, veRes, uniRes] = await Promise.all([
     gql(Q_MARKETS,{c:chainIds,u}).catch(e=>{ console.warn('aave',e); aaveFail = true; return {markets:[]}; }),
     mgql(Q_MORPHO,{u:[u]}).catch(e=>{ console.warn('morpho',e); return null; }),
-    fetchVenusData(u).catch(e=>{ console.warn('venus',e); return null; })
+    fetchVenusData(u).catch(e=>{ console.warn('venus',e); return null; }),
+    fetchUniswapV3Data(u).catch(e=>{ console.warn('uniswap',e); return null; })
   ]);
   const markets = mRes?.markets || [];
   const active = markets.filter(m=>m.userState && (Math.abs(+m.userState.netWorth)>0.005 || +m.userState.totalCollateralBase>0.005 || +m.userState.totalDebtBase>0.005));
@@ -1446,9 +1991,10 @@ async function loadWalletCore(u, chainIds){
     const p = await gql(Q_POS,{u,ms:active.map(m=>({address:m.address,chainId:m.chain.chainId}))});
     supplies=p.userSupplies; borrows=p.userBorrows;
   }
-  const w = {addr:u, isSol:false, markets, active, supplies, borrows, hold:[], holdFail:[], v3hold:[], aaveFail, morphoFail:!moRes, venusFail:!(veRes && veRes.ok), kaminoFail:false, venusTokens:new Set()};
+  const w = {addr:u, isSol:false, markets, active, supplies, borrows, hold:[], holdFail:[], v3hold:[], uniswap:[], aaveFail, morphoFail:!moRes, venusFail:!(veRes && veRes.ok), kaminoFail:false, uniswapFail:!(uniRes && uniRes.ok), venusTokens:new Set()};
   applyMorphoData(w, moRes);
   applyVenusData(w, veRes);
+  applyUniswapV3Data(w, uniRes);
   applyLogoOverrides([w]);
   return w;
 }
@@ -1456,10 +2002,12 @@ async function loadWalletCore(u, chainIds){
 async function loadAll(addrs){
   $('#go').disabled = true;
   if($('#addW')) $('#addW').disabled = true;
+  BS_CACHE.clear(); BS_INFLIGHT.clear(); TX_CACHE.clear(); PRE_NATIVE.clear();
+  LAST_ALERT_SIG = ''; LAST_ALERT_TS = 0;
   try{
-    PROTO_STATUS = {aave:null, morpho:null, venus:null, kamino:null};
+    PROTO_STATUS = {aave:null, morpho:null, venus:null, kamino:null, uniswap:null};
     renderProtoStatus();
-    setStatus('Buscando Aave, Morpho, Venus, Kamino e cotações…');
+    setStatus('Buscando Aave, Morpho, Venus, Kamino, Uniswap v3 e cotações…');
     const brlPromise = fetchBrl().then(()=>updateTiles());
     prefetchHoldings(addrs);
     const hasEvm = addrs.some(isEvmAddr);
@@ -1490,7 +2038,8 @@ async function loadAll(addrs){
       aave: aaveChainOk && !wallets.some(w=>w.aaveFail),
       morpho: !wallets.some(w=>w.morphoFail),
       venus: !wallets.some(w=>w.venusFail),
-      kamino: !wallets.some(w=>w.kaminoFail)
+      kamino: !wallets.some(w=>w.kaminoFail),
+      uniswap: !wallets.some(w=>w.uniswapFail)
     };
     refreshWbtcField();
     renderAll();
@@ -1571,6 +2120,12 @@ function applyLogoOverrides(wallets){
       if(!r?.currency) continue;
       const u = cmcLogoFor(r.currency.symbol, r.market?.chain?.chainId, r.currency.address);
       if(u) r.currency.imageUrl = u;
+    }
+    for(const p of (w.uniswap||[])){
+      const u0 = cmcLogoFor(p.token0.sym, p.cid, p.token0.addr);
+      const u1 = cmcLogoFor(p.token1.sym, p.cid, p.token1.addr);
+      if(u0) p.token0.icon = u0;
+      if(u1) p.token1.icon = u1;
     }
   }
 }
@@ -1734,7 +2289,7 @@ async function fetchEvmExplorerTokens(addr, cid){
   if(!host) return [];
   const found = [];
   const lower = addr.toLowerCase();
-  const pushTok = (address, sym, name, dec, rawVal, priceNow, icon, scam) => {
+  const pushTok = (address, sym, name, dec, rawVal, priceNow, icon, scam, verified=false) => {
     if(!address || !/^0x[0-9a-f]{40}$/i.test(address)) return;
     const a = address.toLowerCase();
     const d = Number.isFinite(+dec) && +dec >= 0 && +dec <= 36 ? +dec : 18;
@@ -1746,7 +2301,10 @@ async function fetchEvmExplorerTokens(addr, cid){
     if(!priceNow && (!cleanSym || cleanSym.length>18 || /http|www\.|\.com|\.io|\.xyz|claim|airdrop|voucher|reward/i.test(cleanSym + ' ' + String(name||'')))) return;
     const prev = found.find(x => x.addr === a);
     if(prev){
-      if(amt > prev.amt) prev.amt = amt;
+      if(verified || (!prev.verified && amt > prev.amt)){
+        prev.amt = amt;
+        prev.verified = prev.verified || verified;
+      }
       if(!prev.priceNow && priceNow > 0) prev.priceNow = priceNow;
       return;
     }
@@ -1758,7 +2316,8 @@ async function fetchEvmExplorerTokens(addr, cid){
       amt,
       priceNow: 0,
       icon: icon || logoFor(cid, a, cleanSym),
-      scam: false
+      scam: false,
+      verified: !!verified
     });
   };
 
@@ -1768,7 +2327,7 @@ async function fetchEvmExplorerTokens(addr, cid){
       const j = await bsGet(host, `/addresses/${lower}/tokens`, {type:'ERC-20', ...(next||{})});
       for(const item of (j?.items||[])){
         const tok = item.token || {};
-        pushTok(tok.address_hash || tok.address, tok.symbol, tok.name, tok.decimals, item.value, +tok.exchange_rate || 0, tok.icon_url, tok.reputation === 'scam');
+        pushTok(tok.address_hash || tok.address, tok.symbol, tok.name, tok.decimals, item.value, +tok.exchange_rate || 0, tok.icon_url, tok.reputation === 'scam', false);
       }
       if(!j?.next_page_params) break;
       next = j.next_page_params;
@@ -1782,7 +2341,7 @@ async function fetchEvmExplorerTokens(addr, cid){
         const candidateMap = new Map();
         for(const tx of j.result){
           const contract = (tx.contractAddress || '').toLowerCase();
-          if(!contract || found.some(x => x.addr === contract) || candidateMap.has(contract)) continue;
+          if(!contract || candidateMap.has(contract)) continue;
           candidateMap.set(contract, {
             sym: tx.tokenSymbol || 'TOKEN',
             name: tx.tokenName || '',
@@ -1813,7 +2372,7 @@ async function fetchEvmExplorerTokens(addr, cid){
               const sym = decodeAbiString(metaRes[idx*2]) || ac.meta.sym;
               const decVal = decodeAbiUint(metaRes[idx*2+1]);
               const dec = (decVal != null && decVal >= 0 && decVal <= 36) ? decVal : ac.meta.dec;
-              pushTok(ac.contract, sym, ac.meta.name, dec, ac.rawBal.toString(), 0, '', false);
+              pushTok(ac.contract, sym, ac.meta.name, dec, ac.rawBal.toString(), 0, '', false, true);
             });
           }
         }
@@ -1916,7 +2475,41 @@ function pruneAccounted(w){
 }
 async function fetchSolBalancesMap(addr){
   const out = new Map();
-  let ok = false;
+  let rpcOk = false;
+  for(const rpcUrl of ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com']){
+    try{
+      const payload = [
+        {jsonrpc:'2.0', id:1, method:'getBalance', params:[addr, {commitment:'confirmed'}]},
+        {jsonrpc:'2.0', id:2, method:'getTokenAccountsByOwner', params:[addr, {programId:'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'}, {encoding:'jsonParsed', commitment:'confirmed'}]},
+        {jsonrpc:'2.0', id:3, method:'getTokenAccountsByOwner', params:[addr, {programId:'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'}, {encoding:'jsonParsed', commitment:'confirmed'}]}
+      ];
+      const r = await fetchT(rpcUrl, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(payload)}, 7000);
+      if(!r.ok) continue;
+      const arr = await r.json();
+      if(!Array.isArray(arr)) continue;
+      for(const item of arr){
+        if(item?.id === 1 && item?.result?.value != null){
+          rpcOk = true;
+          const lamports = +item.result.value || 0;
+          if(lamports > 0) out.set('native', lamports / 1e9);
+        }else if((item?.id === 2 || item?.id === 3) && Array.isArray(item?.result?.value)){
+          rpcOk = true;
+          for(const acc of item.result.value){
+            const info = acc?.account?.data?.parsed?.info;
+            const mint = info?.mint;
+            const amt = +(info?.tokenAmount?.uiAmount ?? 0);
+            if(!mint || !(amt > 0)) continue;
+            if(mint === 'So11111111111111111111111111111111111111112'){
+              out.set('native', (out.get('native') || 0) + amt);
+            }else{
+              out.set(mint, (out.get(mint) || 0) + amt);
+            }
+          }
+        }
+      }
+      if(rpcOk) return out;
+    }catch(_e){}
+  }
   for(const ep of ['https://lite-api.jup.ag/ultra/v1/balances/', 'https://api.jup.ag/ultra/v1/balances/']){
     try{
       const r = await fetchT(ep + addr, {cache:'no-store'}, 7000);
@@ -1932,31 +2525,17 @@ async function fetchSolBalancesMap(addr){
             out.set(k, amt);
           }
         }
-        ok = true;
-        break;
+        return out;
       }
     }catch(_e){}
   }
-  if(!ok){
-    try{
-      const r = await fetchT('https://solana-rpc.publicnode.com', {
-        method:'POST',
-        headers:{'content-type':'application/json'},
-        body:JSON.stringify({jsonrpc:'2.0', id:1, method:'getBalance', params:[addr]})
-      }, 6500);
-      if(r.ok){
-        const j = await r.json();
-        const lamports = +(j?.result?.value ?? 0);
-        if(lamports > 0) out.set('native', lamports / 1e9);
-      }
-    }catch(_e){}
-  }
-  return out;
+  return null;
 }
 
 async function fetchSolHoldings(w){
   w.hold = []; w.holdFail = []; w.v3hold = [];
   const balMap = await fetchSolBalancesMap(w.addr);
+  if(!balMap){ w.holdFail.push(SOL_CID); return; }
   const natAmt = balMap.get('native') || 0;
   if(natAmt > 0){
     const n = NATIVE[SOL_CID];
@@ -1994,11 +2573,10 @@ async function fetchHoldings(w){
           const natAmt = +info.coin_balance/1e18;
           const existingNat = w.hold.find(h=>h.chainId===cid && h.isNative);
           if(existingNat){
-            if(natAmt > 0) existingNat.amt = natAmt;
+            if(!existingNat.verified && natAmt > 0) existingNat.amt = natAmt;
             if(+info.exchange_rate > 0) existingNat.priceNow = +info.exchange_rate;
-            existingNat.verified = true;
           }else if(n){
-            w.hold.push({chainId:cid, kind:'w', isNative:true, sym:n.sym, usym:n.sym, coin:n.coin, addr:'native', dec:18, amt:natAmt, priceNow:+info.exchange_rate||0, verified:true});
+            w.hold.push({chainId:cid, kind:'w', isNative:true, sym:n.sym, usym:n.sym, coin:n.coin, addr:'native', dec:18, amt:natAmt, priceNow:+info.exchange_rate||0, verified:false});
           }
         }
         const v3map = v3TokenMap(w, cid);
@@ -2014,7 +2592,10 @@ async function fetchHoldings(w){
           if(tok.reputation==='scam') continue;
           if(!tok.exchange_rate && (!tok.symbol || tok.symbol.length>18 || /http|www\.|\.com|\.io|\.xyz|claim|airdrop|voucher|reward/i.test((tok.symbol||'')+(tok.name||'')))) continue;
           const amt = Number(t.value)/10**(+tok.decimals||18); if(!(amt>0)) continue;
-          w.hold.push({chainId:cid, kind:'w', sym:tok.symbol, usym:c.usym, addr:c.addr, priceAddr:c.priceAddr, icon:tok.icon_url, dec:+tok.decimals||18, amt, priceNow:0});
+          const exIdx = w.hold.findIndex(h=>h.chainId===cid && sameAddr(h.addr, c.addr));
+          if(exIdx === -1){
+            w.hold.push({chainId:cid, kind:'w', sym:tok.symbol, usym:c.usym, addr:c.addr, priceAddr:c.priceAddr, icon:tok.icon_url, dec:+tok.decimals||18, amt, priceNow:0, verified:false});
+          }
         }
         await verifyBalances(w, cid);
       }catch(e){ w.holdFail.push(cid); }
@@ -2029,9 +2610,9 @@ async function fetchHoldings(w){
           w.hold.push({
             chainId:cid, kind:'w', sym:b.sym, usym:b.usym, addr:b.addr, priceAddr:b.addr,
             icon:b.icon || logoFor(cid, b.addr, b.sym),
-            dec:b.dec, amt:b.amt, priceNow:0, verified:true
+            dec:b.dec, amt:b.amt, priceNow:0, verified:!!b.verified
           });
-        }else if(b.amt > 0){
+        }else if(b.verified && b.amt > 0){
           w.hold[idx].amt = b.amt;
           w.hold[idx].verified = true;
         }
@@ -2040,9 +2621,18 @@ async function fetchHoldings(w){
   ]);
   for(const [cid, amt] of (await nativeP).entries()){
     const n = NATIVE[cid];
-    if(n && amt > 0 && !w.hold.some(h=>h.chainId===cid && h.isNative)){
-      w.hold.push({chainId:cid, kind:'w', isNative:true, sym:n.sym, usym:n.sym, coin:n.coin, addr:'native', dec:18, amt, priceNow:0, verified:true});
+    if(!n) continue;
+    const exNat = w.hold.find(h=>h.chainId===cid && h.isNative);
+    if(amt > 0){
+      if(exNat){ exNat.amt = amt; exNat.verified = true; }
+      else w.hold.push({chainId:cid, kind:'w', isNative:true, sym:n.sym, usym:n.sym, coin:n.coin, addr:'native', dec:18, amt, priceNow:0, verified:true});
+    }else if(exNat){
+      w.hold = w.hold.filter(h => h !== exNat);
     }
+  }
+  const unverifiedCids = [...new Set([...w.hold.filter(h=>!h.verified).map(h=>h.chainId), ...w.v3hold.filter(h=>!h.verified).map(h=>h.chainId)])];
+  if(unverifiedCids.length){
+    await pool(unverifiedCids, 12, cid => verifyBalances(w, cid));
   }
   pruneAccounted(w);
   await refreshHoldPrices([w]);
@@ -2081,13 +2671,21 @@ async function verifyBalances(w, cid){
 
 async function rpcScan(w, skipNative){
   const pad = w.addr.toLowerCase().replace('0x','').padStart(64,'0');
+  const prevSnap = (MOVE_SNAP && MOVE_SNAP[w.addr]) ? Object.values(MOVE_SNAP[w.addr]) : [];
   const cids = [...new Set([...EVM_ALL_CHAINS, ...Object.keys(RPC).map(Number), ...Object.keys(RPC_FALLBACK).map(Number), ...Object.keys(EXTRA_TOKENS).map(Number)])];
   await pool(cids, 24, async cid=>{
     const have = w.hold.filter(h=>h.chainId===cid && h.kind==='w');
     const cands = [];
     const n = NATIVE[cid];
     if(n && !skipNative && !have.some(h=>h.isNative)) cands.push({native:true, n});
-    const seen = new Set(have.map(h=>(h.addr||'').toLowerCase()).filter(a=>a && a!=='native'));
+    const seen = new Set(have.filter(h=>h.verified).map(h=>(h.addr||'').toLowerCase()).filter(a=>a && a!=='native'));
+    for(const p of prevSnap){
+      if(+p.c !== cid || !p.a || p.a === 'native') continue;
+      const a = String(p.a).toLowerCase();
+      if(seen.has(a)) continue;
+      seen.add(a);
+      cands.push({addr:a, sym:p.s||'TOKEN', usym:String(p.s||'TOKEN').replace(/\.e$/i,'').replace(/^USDT0$/i,'USDT'), dec:p.d||18, priceNow:+p.p||0});
+    }
     for(const ex of (EXTRA_TOKENS[cid]||[])){
       const a = ex.a.toLowerCase();
       if(seen.has(a)) continue;
@@ -2141,7 +2739,18 @@ async function rpcScan(w, skipNative){
         const amt = Number(item.rawBal) / 10**dec;
         if(!(amt>0)) return;
         const usym = sym.replace(/\.e$/i,'').replace(/^USDT0$/i,'USDT');
-        w.hold.push({chainId:cid, kind:'w', sym, usym, addr:item.c.addr, priceAddr:item.c.addr, icon:logoFor(cid, item.c.addr, sym), dec, amt, priceNow:item.c.priceNow, verified:true, trusted:true});
+        const exIdx = w.hold.findIndex(h=>h.chainId===cid && sameAddr(h.addr, item.c.addr));
+        if(exIdx !== -1){
+          w.hold[exIdx].amt = amt;
+          w.hold[exIdx].dec = dec;
+          w.hold[exIdx].sym = sym;
+          w.hold[exIdx].usym = usym;
+          if(!w.hold[exIdx].priceNow && item.c.priceNow > 0) w.hold[exIdx].priceNow = item.c.priceNow;
+          w.hold[exIdx].verified = true;
+          w.hold[exIdx].trusted = true;
+        }else{
+          w.hold.push({chainId:cid, kind:'w', sym, usym, addr:item.c.addr, priceAddr:item.c.addr, icon:logoFor(cid, item.c.addr, sym), dec, amt, priceNow:item.c.priceNow, verified:true, trusted:true});
+        }
       });
     }
   });
@@ -2203,16 +2812,21 @@ async function refreshHoldPrices(wallets){
     }catch(_e){}
   });
   let changed = false;
-  for(const h of hs){
-    const k = (idOf(h)||'').toLowerCase();
-    if((!h.sym || h.sym === 'TOKEN') && symMeta[k]){
-      h.sym = symMeta[k];
-      h.usym = h.sym.replace(/\.e$/i,'').replace(/^USDT0$/i,'USDT');
-      h.icon = logoFor(h.chainId, h.addr, h.sym);
+  for(const w of wallets){
+    const prevSnap = (MOVE_SNAP && MOVE_SNAP[w.addr]) || {};
+    for(const h of (w.hold || [])){
+      const k = (idOf(h)||'').toLowerCase();
+      const addrKey = h.isNative ? 'native' : (h.chainId === SOL_CID ? String(h.addr || '') : String(h.addr || '').toLowerCase());
+      const prevEntry = prevSnap[h.chainId + '|' + addrKey];
+      if((!h.sym || h.sym === 'TOKEN') && (symMeta[k] || prevEntry?.s)){
+        h.sym = symMeta[k] || prevEntry.s;
+        h.usym = h.sym.replace(/\.e$/i,'').replace(/^USDT0$/i,'USDT');
+        h.icon = logoFor(h.chainId, h.addr, h.sym);
+      }
+      const sc = (h.isNative || h.trusted) ? symCoin(h.usym||h.sym) : null;
+      const p = px[k] || (sc==='STABLE' ? 1 : sc ? px[sc.toLowerCase()] : 0) || (prevEntry?.p > 0 ? +prevEntry.p : 0);
+      if(p && Math.abs(p-(h.priceNow||0))>1e-9){ h.priceNow = p; h.pxSrc = 'DefiLlama'; changed = true; }
     }
-    const sc = (h.isNative || h.trusted) ? symCoin(h.usym||h.sym) : null;
-    const p = px[k] || (sc==='STABLE' ? 1 : sc ? px[sc.toLowerCase()] : 0);
-    if(p && Math.abs(p-(h.priceNow||0))>1e-9){ h.priceNow = p; h.pxSrc = 'DefiLlama'; changed = true; }
   }
   return changed;
 }
@@ -2263,7 +2877,23 @@ function netApy(sups, bors){
 const supItems = ms => ms.map(s=>({usd:rowUsd(s), apy:+s.apy.value}));
 const borItems = mb => mb.map(b=>({usd:rowUsd(b), apy:+b.apy.value}));
 
-let SIM_DELTA = {}, TILE_BASE = null, SIM_Q = {}, SIM_ADD = {}, SW_FORM = {}, SWAPS = {}, LIQ = {};
+let SIM_DELTA = {}, TILE_BASE = null, SIM_Q = {}, SIM_ADD = {}, SW_FORM = {}, SWAPS = {}, LIQ = {}, HF_SIM = {};
+const HF_SIM_VIS_KEY = 'monitor_defi_hf_sim_vis';
+function isHfSimDefaultHidden(){
+  try{ return localStorage.getItem(scopedKey(HF_SIM_VIS_KEY)) === '0'; }catch(_e){ return false; }
+}
+function parseUsdInput(raw){
+  const s = String(raw || '').replace(/[^\d.,]/g, '').trim();
+  if(!s) return 0;
+  let norm = s;
+  if(s.includes('.') && s.includes(',')){
+    norm = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  }else if(s.includes(',')){
+    norm = s.replace(',', '.');
+  }
+  const v = parseFloat(norm);
+  return Number.isFinite(v) && v > 0 ? v : 0;
+}
 
 function updateTiles(){
   const el = $('#tiles'); if(!el || !TILE_BASE) return;
@@ -2319,9 +2949,68 @@ function marketCard({w,m,ms,mb,view}, i){
   </div>`;
 }
 
+function uniswapCard(item){
+  const {w, p} = item;
+  const multi = onWallets().length > 1;
+  const st = uniPosStats(p);
+  const chName = CH_NAME[p.cid] || ((STATE?.chains||[]).find(c=>c.chainId===p.cid)||{}).name || p.cid;
+  const feeTier = (p.fee / 10000).toLocaleString('pt-BR', {maximumFractionDigits:2}) + '%';
+  const statusPill = p.inRange
+    ? '<span class="pill" style="border-color:var(--good);color:var(--good)">● In-Range</span>'
+    : (p.hasLiquidity
+        ? '<span class="pill" style="border-color:var(--warn);color:var(--warn)">▲ Out-of-Range</span>'
+        : '<span class="pill" style="border-color:var(--muted);color:var(--muted)">Somente taxas</span>');
+  const invert = isPureStable(p.token0.sym) && !isPureStable(p.token1.sym);
+  const baseSym = invert ? p.token1.sym : p.token0.sym;
+  const quoteSym = invert ? p.token0.sym : p.token1.sym;
+  const curRatio = invert ? (p.price0In1 > 0 ? 1 / p.price0In1 : 0) : p.price0In1;
+  const minRatio = invert ? (p.maxP0In1 > 0 ? 1 / p.maxP0In1 : 0) : p.minP0In1;
+  const maxRatio = invert ? (p.minP0In1 > 0 ? 1 / p.minP0In1 : 0) : p.maxP0In1;
+  const fmtR = v => !(v > 0) || !isFinite(v) ? '—' : (v > 1e12 ? '∞' : fmtNum(v, v < 1 ? 6 : (v < 100 ? 4 : 2)));
+  const share0 = st.liqUsd > 0 ? st.liq0Usd / st.liqUsd : 0;
+  const share1 = st.liqUsd > 0 ? st.liq1Usd / st.liqUsd : 0;
+
+  return `<div class="card">
+    <div class="mkt-head">
+      <h2>${esc(chName)} · Uniswap v3 · ${esc(p.token0.sym)}/${esc(p.token1.sym)}</h2>
+      <span class="hint">${multi?`<b>${wNameH(w.addr)}</b> · `:''}<span class="pill">Fee ${esc(feeTier)}</span> <span class="pill">NFT #${esc(p.tokenId)}</span> ${statusPill}</span>
+    </div>
+    <div class="mkt-stats">
+      <div><div class="l">Status da Pool</div><div class="v ${p.inRange?'hf-good':'hf-warn'}">${p.inRange?'In-Range':(p.hasLiquidity?'Out-of-Range':'Sem liquidez')}</div><div class="l">${fmtPct(share0,0)} ${esc(p.token0.sym)} / ${fmtPct(share1,0)} ${esc(p.token1.sym)}</div></div>
+      <div><div class="l">Valor Total</div><div class="v priv">${fmtUsd(st.totalUsd,2)}</div></div>
+      <div><div class="l">Liquidez na Pool</div><div class="v priv">${fmtUsd(st.liqUsd,2)}</div></div>
+      <div><div class="l">Taxas a Coletar</div><div class="v pos priv">+${fmtUsd(st.feeUsd,2)}</div></div>
+      <div><div class="l">Faixa (${esc(quoteSym)} por ${esc(baseSym)})</div><div class="v" style="font-size:14px">${fmtR(minRatio)} – ${fmtR(maxRatio)}</div><div class="l">Atual: <b>${fmtR(curRatio)}</b> ${esc(quoteSym)}</div></div>
+    </div>
+    <div class="sim">
+      <div class="row"><b>Ativos na Pool &amp; Taxas Acumuladas</b></div>
+      <div class="tblwrap"><table class="simtbl">
+        <caption class="sr-only">Detalhes da posição Uniswap v3</caption>
+        <thead><tr><th scope="col">Ativo</th><th scope="col">Na Pool (Liquidez)</th><th scope="col">Taxas a Coletar</th><th scope="col">Preço</th><th scope="col">Total USD</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="asset">${tokIcon(p.token0.icon, p.token0.sym, p.cid, p.token0.addr)}${esc(p.token0.sym)}</div></td>
+            <td class="priv" data-l="Na Pool">${fmtNum(p.token0.amt, 6)} <span class="hint">(${fmtUsd(st.liq0Usd,2)})</span></td>
+            <td class="priv pos" data-l="Taxas">+${fmtNum(p.token0.feeAmt, 6)} <span class="hint">(${fmtUsd(st.fee0Usd,2)})</span></td>
+            <td data-l="Preço">${fmtUsd(st.px0, st.px0<10?4:2)}${wbtcMark(p.token0.sym)}</td>
+            <td class="priv" data-l="Total USD">${fmtUsd(st.liq0Usd + st.fee0Usd, 2)}</td>
+          </tr>
+          <tr>
+            <td><div class="asset">${tokIcon(p.token1.icon, p.token1.sym, p.cid, p.token1.addr)}${esc(p.token1.sym)}</div></td>
+            <td class="priv" data-l="Na Pool">${fmtNum(p.token1.amt, 6)} <span class="hint">(${fmtUsd(st.liq1Usd,2)})</span></td>
+            <td class="priv pos" data-l="Taxas">+${fmtNum(p.token1.feeAmt, 6)} <span class="hint">(${fmtUsd(st.fee1Usd,2)})</span></td>
+            <td data-l="Preço">${fmtUsd(st.px1, st.px1<10?4:2)}${wbtcMark(p.token1.sym)}</td>
+            <td class="priv" data-l="Total USD">${fmtUsd(st.liq1Usd + st.fee1Usd, 2)}</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>`;
+}
+
 function scanCard(){
   const ws = STATE?.wallets || [];
-  if(!ws.length || !ws.some(w=>w.hold.length||w.holdFail.length||w.active.length)) return '';
+  if(!ws.length || !ws.some(w=>w.hold.length||w.holdFail.length||w.active.length||(w.uniswap&&w.uniswap.length))) return '';
   const ids = [...new Set([...(STATE.chains||[]).map(c=>c.chainId), ...EVM_ALL_CHAINS, ...Object.keys(RPC).map(Number), ...Object.keys(BLOCKSCOUT).map(Number), SOL_CID])];
   const nm = id => CH_NAME[id] || ((STATE.chains||[]).find(c=>c.chainId===id)||{}).name || id;
   const cell = (w, cid) => {
@@ -2330,6 +3019,7 @@ function scanCard(){
     const morpho = w.supplies.filter(r=>rows(r)&&r.morpho).reduce((a,r)=>a+rowUsd(r),0) - w.borrows.filter(r=>rows(r)&&r.morpho).reduce((a,r)=>a+rowUsd(r),0);
     const venus = w.supplies.filter(r=>rows(r)&&r.venus).reduce((a,r)=>a+rowUsd(r),0) - w.borrows.filter(r=>rows(r)&&r.venus).reduce((a,r)=>a+rowUsd(r),0);
     const kamino = w.supplies.filter(r=>rows(r)&&r.kamino).reduce((a,r)=>a+rowUsd(r),0) - w.borrows.filter(r=>rows(r)&&r.kamino).reduce((a,r)=>a+rowUsd(r),0);
+    const uni = (w.uniswap||[]).filter(p=>p.cid===cid).reduce((a,p)=>a+uniPosStats(p).totalUsd,0);
     const hs = w.hold.filter(h=>h.chainId===cid);
     const wal = hs.filter(h=>h.kind==='w' && !hiddenHold(h)).reduce((a,h)=>a+holdUsd(h),0);
     const parts = [];
@@ -2337,16 +3027,17 @@ function scanCard(){
     if(Math.abs(morpho)>=0.5) parts.push(`Morpho ${fmtUsd(morpho,0)}`);
     if(Math.abs(venus)>=0.5) parts.push(`Venus ${fmtUsd(venus,0)}`);
     if(Math.abs(kamino)>=0.5) parts.push(`Kamino ${fmtUsd(kamino,0)}`);
+    if(Math.abs(uni)>=0.5) parts.push(`Uniswap ${fmtUsd(uni,0)}`);
     if(wal>=0.01) parts.push(`carteira ${fmtUsd(wal, wal<10?2:0)}`);
     const fail = w.holdFail.includes(cid) ? ' <span class="hint">· via RPC</span>' : '';
-    const total = aave+morpho+venus+kamino+wal;
+    const total = aave+morpho+venus+kamino+uni+wal;
     return {total, html: parts.length ? parts.join(' · ')+fail : `<span class="hint">vazio ✓</span>`};
   };
   const data = ids.map(cid=>({cid, cells: ws.map(w=>cell(w,cid))})).map(r=>({...r, tot:r.cells.reduce((a,c)=>a+Math.abs(c.total),0)}))
     .sort((a,b)=>(b.tot>=0.5)-(a.tot>=0.5) || b.tot-a.tot || String(nm(a.cid)).localeCompare(String(nm(b.cid))));
-  const src = cid => cid===SOL_CID ? 'Kamino + Solana' : [(STATE.chains||[]).some(c=>c.chainId===cid)?'Aave':'', VENUS_CHAINS.includes(cid)?'Venus':'', BLOCKSCOUT[cid]?'explorador':'', RPC[cid]?'blockchain':''].filter(Boolean).join(' + ');
+  const src = cid => cid===SOL_CID ? 'Kamino + Solana' : [(STATE.chains||[]).some(c=>c.chainId===cid)?'Aave':'', VENUS_CHAINS.includes(cid)?'Venus':'', UNIV3_NPM[cid]?'Uniswap v3':'', BLOCKSCOUT[cid]?'explorador':'', RPC[cid]?'blockchain':''].filter(Boolean).join(' + ');
   const used = data.filter(r=>r.tot>=0.5).length;
-  return `<details class="card" id="scanCard"><summary><b>Cobertura do scan</b> <span class="hint">${data.length} redes × ${ws.length} carteira(s) · ${used} rede(s) com saldo · Aave, Morpho, Venus e Kamino ativos</span></summary>
+  return `<details class="card" id="scanCard"><summary><b>Cobertura do scan</b> <span class="hint">${data.length} redes × ${ws.length} carteira(s) · ${used} rede(s) com saldo · Aave, Morpho, Venus, Kamino e Uniswap v3 ativos</span></summary>
     <div class="tblwrap"><table><caption class="sr-only">Cobertura do scan por rede</caption>
       <thead><tr><th scope="col">Rede</th><th scope="col">Fontes</th>${ws.map(w=>`<th scope="col">${wNameH(w.addr)}</th>`).join('')}</tr></thead>
       <tbody>${data.map(r=>`<tr><td>${esc(nm(r.cid))}</td><td class="hint">${esc(src(r.cid))}</td>${r.cells.map(c=>`<td>${c.html}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -2435,6 +3126,7 @@ function updateTvHeader(){
 }
 
 function renderLiqAlert(){
+  if(SUPPRESS_LIQ_RENDER) return;
   const box = $('#liqAlertBox');
   if(!box) return;
   const liqs = Object.values(LIQ).filter(Boolean).sort((a,b)=>{
@@ -2444,6 +3136,7 @@ function renderLiqAlert(){
   });
   syncSimAssetFromLiq(liqs);
   if(!liqs.length){
+    LAST_ALERT_SIG = ''; LAST_ALERT_TS = 0;
     box.className = 'liq-alert';
     box.innerHTML = `<div class="liq-alert-head">
       <div class="row"><span class="liq-status-pill">● Monitoramento ativo</span><b>Alertas de Liquidação (Aave, Morpho, Venus, Kamino)</b></div>
@@ -2457,9 +3150,9 @@ function renderLiqAlert(){
     const dropRatio = l.dropRatio != null ? l.dropRatio : (l.curPrice > 0 && l.v > 0 ? (l.curPrice - l.v) / l.curPrice : null);
     const hfBad = l.hf != null && isFinite(l.hf) && l.hf < 1.10;
     const hfWarn = l.hf != null && isFinite(l.hf) && l.hf < 1.5;
-    const lvl = dropRatio != null
-      ? (dropRatio < 0.10 ? 'danger' : (dropRatio < 0.40 || hfWarn) ? 'warn' : '')
-      : (hfBad ? 'danger' : hfWarn ? 'warn' : '');
+    const lvl = ((dropRatio != null && dropRatio < 0.10) || hfBad)
+      ? 'danger'
+      : (((dropRatio != null && dropRatio < 0.40) || hfWarn) ? 'warn' : '');
     if(lvl === 'danger'){ hasDanger = true; dangerList.push(l); }
     else if(lvl === 'warn') hasWarn = true;
     const distTxt = dropRatio == null ? '' : dropRatio > 0
@@ -2486,10 +3179,13 @@ function renderLiqAlert(){
     statusTxt = '▲ Alerta crítico';
     msgTxt = 'Atenção: uma ou mais posições estão próximas do preço de liquidação!';
     triggerDangerAlert(dangerList);
-  }else if(hasWarn){
-    bannerLvl = 'warn';
-    statusTxt = '◆ Atenção';
-    msgTxt = 'Monitoramento: posição com margem moderada até a liquidação.';
+  }else{
+    LAST_ALERT_SIG = ''; LAST_ALERT_TS = 0;
+    if(hasWarn){
+      bannerLvl = 'warn';
+      statusTxt = '◆ Atenção';
+      msgTxt = 'Monitoramento: posição com margem moderada até a liquidação.';
+    }
   }
 
   box.className = `liq-alert ${bannerLvl}`;
@@ -2624,7 +3320,143 @@ function setupSim(c,i){
       <span class="sw-prev hint"></span><button class="sw-go">Aplicar</button><button class="ghost sw-x">Cancelar</button></div></td></tr>` : ''}`;
   el.innerHTML = `<div class="row"><b>Posições</b></div>
     <div id="hft${i}"></div>
+    <div id="hfSim${i}"></div>
     <div class="tblwrap"><table class="simtbl"><caption class="sr-only">Posições e simulação</caption><thead><tr><th scope="col">Ativo</th><th scope="col"><span class="sr-only">Tipo</span></th><th scope="col">Quantidade</th><th scope="col">Preço</th><th scope="col">USD</th><th scope="col">APY</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead><tbody>${items.map(qRow).join('')}</tbody></table></div>`;
+  const simSt = HF_SIM[ck] || (HF_SIM[ck] = {collKey:'', addUsd:'', repayKey:'', repayUsd:'', borKey:'', borUsd:'', hidden:isHfSimDefaultHidden()});
+  if(typeof simSt.borKey !== 'string') simSt.borKey = '';
+  if(typeof simSt.borUsd !== 'string') simSt.borUsd = '';
+  if(typeof simSt.hidden !== 'boolean') simSt.hidden = isHfSimDefaultHidden();
+  const collOpts = [];
+  const seenCollAddr = new Set();
+  for(const x of [...coll()].sort((a,b)=>usd(b)-usd(a))){
+    const ak = String(x.cur?.address || x.sym).toLowerCase();
+    if(seenCollAddr.has(ak)) continue;
+    seenCollAddr.add(ak);
+    collOpts.push({key:ak, sym:x.sym, addr:x.cur?.address||'', price:x.price, lt:x.lt, ltv:x.ltv||0, g:x.g, existing:true});
+  }
+  const extraColl = (m.reserves||[])
+    .filter(r => {
+      const a = r.underlyingToken?.address;
+      if(!a) return false;
+      const ak = String(a).toLowerCase();
+      return !seenCollAddr.has(ak) && ltOf(m, a) > 0 && +r.usdExchangeRate > 0;
+    })
+    .map(r => {
+      const a = r.underlyingToken.address, sym = r.underlyingToken.symbol;
+      const p = effPrice(sym, r.usdExchangeRate);
+      return {key:String(a).toLowerCase(), sym, addr:a, price:p, lt:ltOf(m, a), ltv:ltvOf(m, a), g:priceGroup(sym, p), existing:false};
+    })
+    .sort((a,b)=>a.sym.localeCompare(b.sym));
+  collOpts.push(...extraColl);
+  if(!collOpts.length){
+    const fbLt = +(m.userState?.currentLiquidationThreshold?.value || m.lltv || 0.75);
+    const fbLtv = +(m.userState?.ltv?.value || m.lltv || 0.7);
+    const firstSup = items.find(x=>x.kind==='s');
+    collOpts.push({key:'default', sym:firstSup ? firstSup.sym : 'Colateral', addr:firstSup?.cur?.address||'', price:firstSup?.price||0, lt:fbLt>0?fbLt:0.75, ltv:fbLtv>0?fbLtv:0.7, g:firstSup?.g||null, existing:!!firstSup});
+  }
+  if(!collOpts.some(o=>o.key===simSt.collKey)) simSt.collKey = collOpts[0].key;
+
+  const activeDebts = [...debts()].filter(d => d.q > 0).sort((a,b)=>usd(b)-usd(a));
+  const debtOpts = [];
+  if(activeDebts.length > 1){
+    debtOpts.push({key:'__all__', sym:'Todas as dívidas', addr:'', price:0, item:null, g:null});
+  }
+  for(const d of activeDebts){
+    debtOpts.push({key:d.key, sym:d.sym, addr:d.cur?.address||'', price:d.price, item:d, g:d.g});
+  }
+  if(!debtOpts.length){
+    debtOpts.push({key:'__all__', sym:'Sem dívida ativa', addr:'', price:0, item:null, g:null});
+  }
+  if(!debtOpts.some(o=>o.key===simSt.repayKey)) simSt.repayKey = debtOpts[0].key;
+
+  const borrowOpts = [];
+  const seenBorAddr = new Set();
+  for(const d of activeDebts){
+    const ak = String(d.cur?.address || d.sym).toLowerCase();
+    if(seenBorAddr.has(ak)) continue;
+    seenBorAddr.add(ak);
+    borrowOpts.push({key:ak, sym:d.sym, addr:d.cur?.address||'', price:d.price, g:d.g, existing:true});
+  }
+  const extraBor = (m.reserves||[])
+    .filter(r => {
+      const a = r.underlyingToken?.address;
+      if(!a || !r.borrowInfo) return false;
+      const ak = String(a).toLowerCase();
+      return !seenBorAddr.has(ak) && +r.usdExchangeRate > 0;
+    })
+    .map(r => {
+      const a = r.underlyingToken.address, sym = r.underlyingToken.symbol;
+      const p = effPrice(sym, r.usdExchangeRate);
+      return {key:String(a).toLowerCase(), sym, addr:a, price:p, g:priceGroup(sym, p), existing:false};
+    })
+    .sort((a,b)=>{
+      const sa = isPureStable(a.sym) ? 0 : 1, sb = isPureStable(b.sym) ? 0 : 1;
+      return sa !== sb ? sa - sb : a.sym.localeCompare(b.sym);
+    });
+  borrowOpts.push(...extraBor);
+  if(!borrowOpts.length){
+    borrowOpts.push({key:'usd', sym:'USDC / USD', addr:'', price:1, g:null, existing:false});
+  }
+  if(!borrowOpts.some(o=>o.key===simSt.borKey)) simSt.borKey = borrowOpts[0].key;
+
+  const hfSimWrap = document.getElementById('hfSim'+i);
+  const showHfSim = activeDebts.length > 0 || (view.debt > 0.5) || coll().length > 0 || (view.coll > 0.5)
+    || parseUsdInput(simSt.addUsd) > 0 || parseUsdInput(simSt.repayUsd) > 0 || parseUsdInput(simSt.borUsd) > 0;
+  const ltFmt = v => fmtPct(v, Math.abs(v*100 - Math.round(v*100)) > 0.01 ? 1 : 0);
+  const eyeOffSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>';
+  const eyeOnSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  if(hfSimWrap && showHfSim){
+    const collOptHtml = collOpts.map(o =>
+      `<option value="${esc(o.key)}" ${o.key===simSt.collKey?'selected':''}>${esc(o.sym)}${o.existing && extraColl.length?' ★':''} · LT ${ltFmt(o.lt)}</option>`
+    ).join('');
+    const debtOptHtml = debtOpts.map(o =>
+      `<option value="${esc(o.key)}" ${o.key===simSt.repayKey?'selected':''}>${esc(o.sym)}</option>`
+    ).join('');
+    const borOptHtml = borrowOpts.map(o =>
+      `<option value="${esc(o.key)}" ${o.key===simSt.borKey?'selected':''}>${esc(o.sym)}${o.existing && extraBor.length?' ★':''}</option>`
+    ).join('');
+    hfSimWrap.innerHTML = `<div class="hf-sim ${simSt.hidden?'collapsed':''}" id="hfSimBox${i}">
+      <div class="hf-sim-head">
+        <div class="hf-sim-head-l">
+          <b>Simular HF · Colateral / Dívida / Empréstimo</b>
+          <span id="hfSimMini${i}"></span>
+        </div>
+        <div class="hf-sim-head-r">
+          <button type="button" class="ghost hf-target-btn hf-sim-clr" id="hfSimClr${i}" hidden>Limpar</button>
+          <button type="button" class="ghost hf-target-btn hf-sim-tgl" id="hfSimTgl${i}" aria-expanded="${!simSt.hidden}">${simSt.hidden ? `${eyeOnSvg} Mostrar` : `${eyeOffSvg} Ocultar`}</button>
+        </div>
+      </div>
+      <div class="hf-sim-body" id="hfSimBody${i}" ${simSt.hidden?'hidden':''}>
+        <div class="hf-sim-grid">
+          <div class="hf-sim-box">
+            <div class="hf-sim-lbl add"><span>+ Adicionar Colateral</span><span class="hint">USD</span></div>
+            <div class="hf-sim-row">
+              <select class="hf-sim-sel" id="hfSimCollSel${i}" aria-label="Ativo para adicionar como colateral">${collOptHtml}</select>
+              <div class="hf-sim-inp-wrap"><span>US$</span><input type="text" inputmode="decimal" class="hf-sim-inp" id="hfSimAddInp${i}" placeholder="0,00" value="${esc(simSt.addUsd)}" aria-label="Valor em USD para adicionar como colateral"></div>
+            </div>
+            <div class="hf-sim-sub priv" id="hfSimAddSub${i}"></div>
+          </div>
+          <div class="hf-sim-box">
+            <div class="hf-sim-lbl pay"><span>− Pagar Dívida</span><span class="hint">USD</span></div>
+            <div class="hf-sim-row">
+              <select class="hf-sim-sel" id="hfSimDebtSel${i}" aria-label="Ativo da dívida para pagar">${debtOptHtml}</select>
+              <div class="hf-sim-inp-wrap"><span>US$</span><input type="text" inputmode="decimal" class="hf-sim-inp" id="hfSimRepayInp${i}" placeholder="0,00" value="${esc(simSt.repayUsd)}" aria-label="Valor em USD para pagar dívida"><button type="button" class="ghost hf-sim-max" id="hfSimMax${i}" title="Preencher com o valor total da dívida">Máx</button></div>
+            </div>
+            <div class="hf-sim-sub priv" id="hfSimRepaySub${i}"></div>
+          </div>
+          <div class="hf-sim-box">
+            <div class="hf-sim-lbl bor"><span>+ Pegar Emprestado</span><span class="hint">USD</span></div>
+            <div class="hf-sim-row">
+              <select class="hf-sim-sel" id="hfSimBorSel${i}" aria-label="Ativo para pegar emprestado">${borOptHtml}</select>
+              <div class="hf-sim-inp-wrap"><span>US$</span><input type="text" inputmode="decimal" class="hf-sim-inp" id="hfSimBorInp${i}" placeholder="0,00" value="${esc(simSt.borUsd)}" aria-label="Valor em USD para pegar emprestado"><button type="button" class="ghost hf-sim-max" id="hfSimMaxBor${i}" title="Preencher com o valor máximo disponível para emprestar">Máx</button></div>
+            </div>
+            <div class="hf-sim-sub priv" id="hfSimBorSub${i}"></div>
+          </div>
+        </div>
+        <div class="hf-sim-res" id="hfSimRes${i}"></div>
+      </div>
+    </div>`;
+  }
   const qs = items.map(x=>x.q); items.forEach(x=>x.q=x.q0); const r0 = calc(); items.forEach((x,k)=>x.q=qs[k]);
   const upd = () => {
     const r = calc();
@@ -2745,7 +3577,226 @@ function setupSim(c,i){
         hftEl.innerHTML = '';
       }
     }
+    const simResEl = document.getElementById('hfSimRes'+i);
+    if(simResEl){
+      const curHf = chg ? r.hf : (view.hf != null ? view.hf : r.hf);
+      const CwEff = (debtVal > 0 && isFinite(curHf)) ? curHf * debtVal : r.Cw;
+      const cOpt = collOpts.find(o => o.key === simSt.collKey) || collOpts[0];
+      const dOpt = debtOpts.find(o => o.key === simSt.repayKey) || debtOpts[0];
+      const bOpt = borrowOpts.find(o => o.key === simSt.borKey) || borrowOpts[0];
+      const addUsd = parseUsdInput(simSt.addUsd);
+      const repayUsdRaw = parseUsdInput(simSt.repayUsd);
+      const borUsd = parseUsdInput(simSt.borUsd);
+      const maxRepay = dOpt && dOpt.item ? Math.min(debtVal, usd(dOpt.item)) : debtVal;
+      const effRepay = Math.min(maxRepay, repayUsdRaw);
+      const cPrice = cOpt && cOpt.price > 0 ? cOpt.price * fac(cOpt.g) : 0;
+      const dPrice = dOpt && dOpt.price > 0 ? dOpt.price * fac(dOpt.g) : 0;
+      const bPrice = bOpt && bOpt.price > 0 ? bOpt.price * fac(bOpt.g) : 0;
+      const cLtv = cOpt && cOpt.ltv > 0 ? cOpt.ltv : (cOpt ? cOpt.lt * 0.9 : 0);
+      const maxBorrowable = Math.max(0, availVal + addUsd * cLtv + effRepay);
+      const availAfter = Math.max(0, maxBorrowable - borUsd);
+      const overBorrow = borUsd > maxBorrowable + 0.01;
+
+      const addSub = document.getElementById('hfSimAddSub'+i);
+      if(addSub){
+        if(addUsd > 0){
+          const qty = cPrice > 0 ? addUsd / cPrice : 0;
+          addSub.innerHTML = qty > 0
+            ? `≈ <b>+${fmtNum(qty, qty < 1 ? 6 : 4)} ${esc(cOpt.sym)}</b> · LT ${ltFmt(cOpt.lt)}`
+            : `<b>+${fmtUsd(addUsd, 2)}</b> em ${esc(cOpt.sym)} · LT ${ltFmt(cOpt.lt)}`;
+        }else{
+          addSub.textContent = `LT ${ltFmt(cOpt.lt)}${cPrice > 0 ? ` · Preço ${fmtUsd(cPrice, cPrice < 10 ? 2 : 0)}` : ''}`;
+        }
+      }
+      const repaySub = document.getElementById('hfSimRepaySub'+i);
+      if(repaySub){
+        if(repayUsdRaw > 0){
+          const qty = dPrice > 0 ? effRepay / dPrice : 0;
+          const rest = Math.max(0, maxRepay - effRepay);
+          repaySub.innerHTML = `${qty > 0 ? `≈ <b>${fmtNum(qty, qty < 1 ? 6 : 4)} ${esc(dOpt.sym)}</b> · ` : ''}Restante: <b>${fmtUsd(rest, 2)}</b>${repayUsdRaw > maxRepay + 0.01 ? ' (quitada)' : ''}`;
+        }else{
+          repaySub.textContent = maxRepay > 0.005
+            ? `Dívida atual${dOpt && dOpt.item ? ` (${dOpt.sym})` : ''}: ${fmtUsd(maxRepay, 2)}`
+            : 'Sem dívida ativa';
+        }
+      }
+      const borSub = document.getElementById('hfSimBorSub'+i);
+      if(borSub){
+        if(borUsd > 0){
+          const qty = bPrice > 0 ? borUsd / bPrice : 0;
+          borSub.innerHTML = `${qty > 0 ? `≈ <b>+${fmtNum(qty, qty < 1 ? 6 : 4)} ${esc(bOpt.sym)}</b> · ` : ''}${overBorrow ? `<span class="neg">Acima do LTV máx (${fmtUsd(maxBorrowable, 0)})</span>` : `Disp. após: <b>${fmtUsd(availAfter, 0)}</b>`}`;
+        }else{
+          borSub.textContent = `Disponível: ${fmtUsd(maxBorrowable, 0)}${bPrice > 0 && bOpt?.g ? ` · Preço ${fmtUsd(bPrice, bPrice < 10 ? 2 : 0)}` : ''}`;
+        }
+      }
+
+      const active = addUsd > 0 || repayUsdRaw > 0 || borUsd > 0;
+      const clrBtn = document.getElementById('hfSimClr'+i);
+      if(clrBtn) clrBtn.hidden = !active;
+      const miniEl = document.getElementById('hfSimMini'+i);
+      simResEl.classList.toggle('on', active);
+      if(!active){
+        if(miniEl) miniEl.innerHTML = '';
+        simResEl.innerHTML = '<span class="hint">Digite um valor em US$ em <b>Adicionar Colateral</b>, <b>Pagar Dívida</b> e/ou <b>Pegar Emprestado</b> para ver como ficará o Health Factor.</span>';
+      }else{
+        const newColl = collVal + addUsd;
+        const newDebt = Math.max(0, debtVal - effRepay + borUsd);
+        const newCw = CwEff + addUsd * (cOpt ? cOpt.lt : 0);
+        const newHf = newDebt > 0.005 ? (newCw / newDebt) : Infinity;
+        const newLtv = newColl > 0 ? newDebt / newColl : 0;
+        const netDebtDelta = newDebt - debtVal;
+        if(miniEl){
+          miniEl.innerHTML = simSt.hidden
+            ? `<span class="pill" style="border-color:var(--accent);color:var(--text)">Novo HF: <b class="${hfClass(newHf)}">${hfTxt(newHf)}</b></span>`
+            : '';
+        }
+        let deltaPill = '';
+        if(!isFinite(newHf)){
+          deltaPill = '<span class="pill" style="border-color:var(--good);color:var(--good)">Dívida quitada</span>';
+        }else if(isFinite(curHf)){
+          const diff = newHf - curHf;
+          const col = diff >= 0 ? 'var(--good)' : 'var(--bad)';
+          deltaPill = `<span class="pill" style="border-color:${col};color:${col}">${diff>=0?'+':''}${diff.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>`;
+        }
+        let warnPill = '';
+        if(isFinite(newHf) && newHf < 1){
+          warnPill = ' <span class="pill" style="border-color:var(--bad);color:var(--bad)">⚠ Liquidação imediata (HF &lt; 1)</span>';
+        }else if(overBorrow){
+          warnPill = ' <span class="pill" style="border-color:var(--warn);color:var(--warn)">Acima do LTV máx</span>';
+        }else if(isFinite(newHf) && newHf < 1.1){
+          warnPill = ' <span class="pill" style="border-color:var(--bad);color:var(--bad)">Risco crítico</span>';
+        }
+        let liqNewPart = '';
+        if(newDebt > 0.005){
+          const volGs = [...new Set([
+            ...coll().filter(x => x.q > 0 && x.g).map(x => x.g),
+            ...(addUsd > 0 && cOpt?.g ? [cOpt.g] : []),
+            ...(borUsd > 0 && bOpt?.g ? [bOpt.g] : [])
+          ])];
+          volGs.sort((ga, gb) => {
+            if(ga === 'BTC') return -1;
+            if(gb === 'BTC') return 1;
+            const wa = coll().filter(x => x.g === ga).reduce((a,x) => a + usd(x)*x.lt, 0) + (cOpt?.g === ga ? addUsd * cOpt.lt : 0);
+            const wb = coll().filter(x => x.g === gb).reduce((a,x) => a + usd(x)*x.lt, 0) + (cOpt?.g === gb ? addUsd * cOpt.lt : 0);
+            return wb - wa;
+          });
+          const mainG = volGs[0];
+          if(mainG){
+            const rf = ref(mainG) || (cOpt?.g === mainG && cPrice > 0 ? {price: cOpt.price} : (bOpt?.g === mainG && bPrice > 0 ? {price: bOpt.price} : null));
+            const cl = coll(), db = debts();
+            let A = k * cl.filter(x => x.g !== mainG).reduce((a,x) => a + usd(x)*x.lt, 0);
+            let B = k * cl.filter(x => x.g === mainG).reduce((a,x) => a + x.q*x.price*x.lt, 0);
+            let Cc = db.filter(x => x.g !== mainG).reduce((a,x) => a + usd(x), 0);
+            let Dd = db.filter(x => x.g === mainG).reduce((a,x) => a + x.q*x.price, 0);
+            const addF = fac(mainG) || 1;
+            if(cOpt?.g === mainG) B += (addUsd / addF) * cOpt.lt; else A += addUsd * (cOpt ? cOpt.lt : 0);
+            const dGrp = dOpt ? dOpt.g : null;
+            if(dGrp === mainG){
+              Dd = Math.max(0, Dd - (effRepay / addF));
+            }else if(dOpt && dOpt.key === '__all__' && Cc < effRepay){
+              const rem = effRepay - Cc;
+              Cc = 0;
+              Dd = Math.max(0, Dd - (rem / addF));
+            }else{
+              Cc = Math.max(0, Cc - effRepay);
+            }
+            const bGrp = bOpt ? bOpt.g : null;
+            if(borUsd > 0){
+              if(bGrp === mainG) Dd += borUsd / addF; else Cc += borUsd;
+            }
+            const ffNew = Math.abs(B - Dd) > 1e-9 ? (Cc - A) / (B - Dd) : null;
+            if(ffNew != null){
+              if(ffNew <= 0){
+                liqNewPart = `<span>Liquidação ${esc(mainG)}: <b class="pos">Sem liquidação</b></span>`;
+              }else if(rf && rf.price > 0){
+                const lpx = rf.price * ffNew;
+                liqNewPart = `<span>Nova liq. ${esc(mainG)}: <b>${fmtUsd(lpx, lpx < 10 ? 2 : 0)}</b> (${sgnPct(ffNew - 1)})</span>`;
+              }
+            }
+          }
+        }
+        const debtDeltaHtml = Math.abs(netDebtDelta) > 0.5
+          ? ` <span class="${netDebtDelta > 0 ? 'neg' : 'pos'} priv">(${netDebtDelta > 0 ? '+' : '−'}${fmtUsd(Math.abs(netDebtDelta), 0)})</span>`
+          : '';
+        simResEl.innerHTML = `
+          <div class="hf-sim-main">
+            <span>HF atual: <b class="${hfClass(curHf)}">${hfTxt(curHf)}</b></span>
+            <span class="hf-sim-arr">→</span>
+            <span class="hf-sim-new">Novo HF: <b class="${hfClass(newHf)}">${hfTxt(newHf)}</b></span>
+            ${deltaPill}${warnPill}
+          </div>
+          <div class="hf-sim-meta">
+            <span>Colateral: <b class="priv">${fmtUsd(newColl, 0)}</b>${addUsd > 0 ? ` <span class="pos priv">(+${fmtUsd(addUsd, 0)} ${esc(cOpt.sym)})</span>` : ''}</span>
+            <span>Dívida: <b class="priv">${fmtUsd(newDebt, 0)}</b>${debtDeltaHtml}</span>
+            <span>LTV: <b>${fmtPct(newLtv, 1)}</b></span>
+            <span>Disp. emprestar: <b class="priv">${fmtUsd(availAfter, 0)}</b></span>
+            ${liqNewPart}
+          </div>`;
+      }
+    }
   };
+  if(hfSimWrap && showHfSim){
+    const boxEl = document.getElementById('hfSimBox'+i);
+    const bodyEl = document.getElementById('hfSimBody'+i);
+    const tglBtn = document.getElementById('hfSimTgl'+i);
+    const cSel = document.getElementById('hfSimCollSel'+i);
+    const aInp = document.getElementById('hfSimAddInp'+i);
+    const dSel = document.getElementById('hfSimDebtSel'+i);
+    const rInp = document.getElementById('hfSimRepayInp'+i);
+    const mBtn = document.getElementById('hfSimMax'+i);
+    const bSel = document.getElementById('hfSimBorSel'+i);
+    const bInp = document.getElementById('hfSimBorInp'+i);
+    const mbBtn = document.getElementById('hfSimMaxBor'+i);
+    const clBtn = document.getElementById('hfSimClr'+i);
+    if(tglBtn) tglBtn.onclick = () => {
+      simSt.hidden = !simSt.hidden;
+      try{ localStorage.setItem(scopedKey(HF_SIM_VIS_KEY), simSt.hidden ? '0' : '1'); }catch(_e){}
+      if(boxEl) boxEl.classList.toggle('collapsed', simSt.hidden);
+      if(bodyEl) bodyEl.hidden = simSt.hidden;
+      tglBtn.setAttribute('aria-expanded', String(!simSt.hidden));
+      tglBtn.innerHTML = simSt.hidden ? `${eyeOnSvg} Mostrar` : `${eyeOffSvg} Ocultar`;
+      upd();
+    };
+    if(cSel) cSel.onchange = () => { simSt.collKey = cSel.value; upd(); };
+    if(aInp) aInp.oninput = () => { simSt.addUsd = aInp.value; upd(); };
+    if(dSel) dSel.onchange = () => { simSt.repayKey = dSel.value; upd(); };
+    if(rInp) rInp.oninput = () => { simSt.repayUsd = rInp.value; upd(); };
+    if(bSel) bSel.onchange = () => { simSt.borKey = bSel.value; upd(); };
+    if(bInp) bInp.oninput = () => { simSt.borUsd = bInp.value; upd(); };
+    if(mBtn) mBtn.onclick = () => {
+      const dOpt = debtOpts.find(o => o.key === simSt.repayKey) || debtOpts[0];
+      const curD = dOpt && dOpt.item ? usd(dOpt.item) : debts().reduce((a,x)=>a+usd(x),0);
+      const val = curD > 0 ? curD.toFixed(2).replace('.', ',') : '';
+      simSt.repayUsd = val;
+      if(rInp) rInp.value = val;
+      upd();
+    };
+    if(mbBtn) mbBtn.onclick = () => {
+      const rNow = calc();
+      const hfDiff = (isFinite(rNow.hf) && isFinite(r0.hf)) ? Math.abs(rNow.hf - r0.hf) : (rNow.hf === r0.hf ? 0 : 1);
+      const isChg = Math.abs(rNow.net - r0.net) + Math.abs(rNow.debt - r0.debt) + hfDiff > 0.005;
+      const curAvail = isChg ? rNow.avail : view.avail;
+      const curDebt = isChg ? rNow.debt : view.debt;
+      const cOpt = collOpts.find(o => o.key === simSt.collKey) || collOpts[0];
+      const dOpt = debtOpts.find(o => o.key === simSt.repayKey) || debtOpts[0];
+      const addU = parseUsdInput(simSt.addUsd);
+      const maxR = dOpt && dOpt.item ? Math.min(curDebt, usd(dOpt.item)) : curDebt;
+      const effR = Math.min(maxR, parseUsdInput(simSt.repayUsd));
+      const cLtv = cOpt && cOpt.ltv > 0 ? cOpt.ltv : (cOpt ? cOpt.lt * 0.9 : 0);
+      const mx = Math.max(0, curAvail + addU * cLtv + effR);
+      const val = mx > 0 ? mx.toFixed(2).replace('.', ',') : '';
+      simSt.borUsd = val;
+      if(bInp) bInp.value = val;
+      upd();
+    };
+    if(clBtn) clBtn.onclick = () => {
+      simSt.addUsd = ''; simSt.repayUsd = ''; simSt.borUsd = '';
+      if(aInp) aInp.value = '';
+      if(rInp) rInp.value = '';
+      if(bInp) bInp.value = '';
+      upd();
+    };
+  }
   const setQ = y => { if(Math.abs(y.q-y.q0) <= 1e-9*Math.max(1,y.q0)){ y.q=y.q0; delete SIM_Q[y.key]; } else SIM_Q[y.key]=y.q; };
   el.querySelectorAll('.undo').forEach(btn=>btn.onclick=()=>{
     const j=+btn.dataset.j, x=items[j];
@@ -2870,13 +3921,15 @@ function renderAll(){
   syncVersionBadge();
   renderProtoStatus();
   const cards = STATE ? collectCards() : [];
+  const uniItems = STATE ? onWallets().flatMap(w => (w.uniswap || []).map(p => ({w, p}))) : [];
   SIM_DELTA = {}; LIQ = {};
   if(STATE){
     const allS=[], allB=[];
     for(const c of cards){ allS.push(...supItems(c.ms)); allB.push(...borItems(c.mb)); }
+    const uniUsd = uniItems.reduce((a, it) => a + uniPosStats(it.p).totalUsd, 0);
     const hold = onWallets().flatMap(w=>w.hold);
     TILE_BASE = {
-      S:allS.reduce((a,x)=>a+x.usd,0),
+      S:allS.reduce((a,x)=>a+x.usd,0) + uniUsd,
       D:allB.reduce((a,x)=>a+x.usd,0),
       E:netApy(allS,allB).earn,
       wal:hold.filter(h=>h.kind==='w' && !hiddenHold(h)).reduce((a,h)=>a+holdUsd(h),0)
@@ -2885,8 +3938,11 @@ function renderAll(){
     TILE_BASE = null;
   }
   const tiles = STATE ? `<div class="tiles" id="tiles"></div>` : '';
+  const uniHtml = uniItems.map(it => uniswapCard(it)).join('');
   const body = STATE
-    ? (cards.length ? cards.map((c,i)=>marketCard(c,i)).join('') : `<div class="card empty">Nenhuma posição ativa na Aave v3, Morpho, Venus ou Kamino para este(s) endereço(s).</div>`)
+    ? ((cards.length || uniItems.length)
+        ? cards.map((c,i)=>marketCard(c,i)).join('') + uniHtml
+        : `<div class="card empty">Nenhuma posição ativa na Aave v3, Morpho, Venus, Kamino ou Uniswap v3 para este(s) endereço(s).</div>`)
     : '';
   const holdHtml = STATE ? holdingsCard() : '';
   const scanHtml = STATE ? scanCard() : '';
@@ -2895,7 +3951,12 @@ function renderAll(){
   if(dScan){ dScan.open = !!window.SCAN_OPEN; dScan.ontoggle = ()=>{ window.SCAN_OPEN = dScan.open; }; }
   const tglSmall = $('#toggleSmallHold');
   if(tglSmall) tglSmall.onclick = ()=>{ HIDE_SMALL_WALLET = !HIDE_SMALL_WALLET; renderAll(); };
-  cards.forEach((c,i)=>setupSim(c,i));
+  SUPPRESS_LIQ_RENDER = true;
+  try{
+    cards.forEach((c,i)=>setupSim(c,i));
+  }finally{
+    SUPPRESS_LIQ_RENDER = false;
+  }
   updateTiles();
   loadBtc(false);
   renderWallets();
@@ -2903,7 +3964,11 @@ function renderAll(){
 }
 
 function saveWallets(){
-  try{ localStorage.setItem('defi_wallets', JSON.stringify(WALLETS)); }catch(e){}
+  try{ localStorage.setItem(scopedKey('defi_wallets'), JSON.stringify(WALLETS)); }catch(e){}
+}
+function loadWalletsState(){
+  try{ WALLETS = JSON.parse(localStorage.getItem(scopedKey('defi_wallets')) || '[]'); }catch(e){ WALLETS = []; }
+  WALLETS = (Array.isArray(WALLETS)?WALLETS:[]).map(w=>({addr:normAddr(w?.addr||''), name:cleanName(w?.name), on:w?.on!==false})).filter(w=>w.addr).map((w,i)=>({addr:w.addr, name:w.name||`Carteira ${i+1}`, on:w.on}));
 }
 function parseAddrs(s){
   return [...new Set(String(s||'').split(/[\s,;]+/).map(normAddr).filter(Boolean))];
@@ -2929,6 +3994,7 @@ function walletValue(w){
   let v = 0;
   for(const r of w.supplies) v += rowUsd(r);
   for(const r of w.borrows) v -= rowUsd(r);
+  for(const p of (w.uniswap || [])) v += uniPosStats(p).totalUsd;
   for(const h of w.hold) if(!hiddenHold(h)) v += holdUsd(h);
   return v;
 }
@@ -2972,20 +4038,169 @@ function renderWallets(){
   box.querySelectorAll('.wdel').forEach(b=>b.onclick=()=>{ WALLETS = WALLETS.filter(x=>x.addr!==b.dataset.a); saveWallets(); renderAll(); });
 }
 
-function exportWalletsJson(){
-  if(!WALLETS.length){ setStatus('Nenhuma carteira para exportar.'); return; }
+function sanitizeSavedAlert(item, idx){
+  if(!item || typeof item !== 'object') return null;
+  const dir = item.dir === 'hf' || item.dir === 'in' || item.dir === 'out' ? item.dir : '';
+  if(!dir) return null;
+  const ts = Number.isFinite(Number(item.ts)) && Number(item.ts) > 0 ? Math.floor(Number(item.ts)) : Date.now();
+  const id = typeof item.id === 'string' && item.id.trim()
+    ? item.id.trim().slice(0, 80)
+    : `${ts}-${idx}-${Math.random().toString(36).slice(2,7)}`;
+  if(dir === 'hf'){
+    const label = String(item.label || '').slice(0, 140);
+    const text = String(item.text || label || 'Alerta crítico').slice(0, 320);
+    return {id, ts, dir, label, text};
+  }
+  const sym = String(item.sym || '').trim().slice(0, 24);
+  const amt = Number.isFinite(Number(item.amt)) ? Math.abs(Number(item.amt)) : 0;
+  const usd = Number.isFinite(Number(item.usd)) ? Math.abs(Number(item.usd)) : 0;
+  if(!sym && !amt) return null;
+  const addr = normAddr(item.addr || '') || '';
+  const cidNum = Number(item.cid);
+  const cid = Number.isFinite(cidNum) ? cidNum : String(item.cid || '').slice(0, 24);
+  return {id, ts, dir, addr, sym, cid, amt, usd};
+}
+
+function alertDedupKey(m){
+  return m.dir === 'hf'
+    ? `${m.ts}|hf|${m.text || m.label || ''}`
+    : `${m.ts}|${m.dir}|${m.addr || ''}|${m.sym || ''}|${m.cid ?? ''}|${m.amt}`;
+}
+
+function readScopedJson(base, uid, fallback){
+  const k = uid ? `${base}_u_${uid}` : base;
   try{
-    const blob = new Blob([JSON.stringify({app:'Monitor DeFi', version:APP_VERSION, exportedAt:new Date().toISOString(), wallets:WALLETS}, null, 2)], {type:'application/json'});
+    const raw = localStorage.getItem(k);
+    return raw ? JSON.parse(raw) : fallback;
+  }catch(_e){ return fallback; }
+}
+function readScopedFlag(base, uid, defVal){
+  const k = uid ? `${base}_u_${uid}` : base;
+  try{
+    const v = localStorage.getItem(k);
+    if(v === '1') return true;
+    if(v === '0') return false;
+  }catch(_e){}
+  return defVal;
+}
+function sanitizeLocalAccount(raw){
+  if(!raw || typeof raw !== 'object') return null;
+  const login = String(raw.login || '').trim().toLowerCase();
+  const salt = String(raw.salt || '').trim();
+  const hash = String(raw.hash || '').trim();
+  if(login.length < 3 || login.length > 64) return null;
+  if(salt.length < 8 || salt.length > 128) return null;
+  if(hash.length < 16 || hash.length > 256 || (!hash.startsWith('pbkdf2:') && !hash.startsWith('fb:'))) return null;
+  const rawId = String(raw.id || '').trim();
+  const id = /^[a-zA-Z0-9_-]{3,48}$/.test(rawId) ? rawId : ('u' + Date.now().toString(36) + randomHex(4));
+  const name = cleanName(raw.name || login.split('@')[0]) || login.slice(0, 24);
+  const createdAt = Number.isFinite(Number(raw.createdAt)) && Number(raw.createdAt) > 0 ? Math.floor(Number(raw.createdAt)) : Date.now();
+  return {id, name, login, salt, hash, createdAt};
+}
+function mergeWalletsArray(existing, incoming){
+  const out = Array.isArray(existing) ? existing.map(w => ({...w})) : [];
+  let added = 0, valid = 0;
+  for(const item of (Array.isArray(incoming) ? incoming : [])){
+    const addr = normAddr(item?.addr || item || '');
+    if(!addr) continue;
+    valid++;
+    const ex = out.find(w => w.addr === addr);
+    const nm = cleanName(item?.name || '');
+    if(ex){
+      if(nm) ex.name = nm;
+      if(typeof item?.on === 'boolean') ex.on = item.on;
+    }else{
+      out.push({addr, name: nm || `Carteira ${out.length + 1}`, on: item?.on !== false});
+      added++;
+    }
+  }
+  return {list: out, added, valid};
+}
+function mergeAlertsArray(existing, incoming){
+  const merged = Array.isArray(existing) ? existing.slice() : [];
+  const seenIds = new Set(merged.map(x => x.id));
+  const seenKeys = new Set(merged.map(alertDedupKey));
+  let added = 0, valid = 0;
+  (Array.isArray(incoming) ? incoming : []).forEach((raw, idx) => {
+    const clean = sanitizeSavedAlert(raw, idx);
+    if(!clean) return;
+    valid++;
+    const k = alertDedupKey(clean);
+    if(seenIds.has(clean.id) || seenKeys.has(k)) return;
+    seenIds.add(clean.id);
+    seenKeys.add(k);
+    merged.push(clean);
+    added++;
+  });
+  if(added > 0) merged.sort((a,b) => (b.ts || 0) - (a.ts || 0));
+  return {list: merged.slice(0, 100), added, valid};
+}
+
+function exportWalletsJson(){
+  const users = readLocalUsers();
+  const guestWallets = readScopedJson('defi_wallets', null, []);
+  const guestAlerts = readScopedJson(SAVED_ALERTS_KEY, null, []);
+  if(!WALLETS.length && !SAVED_ALERTS.length && !users.length && !guestWallets.length && !guestAlerts.length){
+    setStatus('Nenhuma conta local, carteira ou aviso para exportar.');
+    return false;
+  }
+  try{
+    const localAccounts = users.map(u => {
+      const uid = u.id;
+      const uWallets = CURRENT_USER && CURRENT_USER.id === uid ? WALLETS : readScopedJson('defi_wallets', uid, []);
+      const uAlerts = CURRENT_USER && CURRENT_USER.id === uid ? SAVED_ALERTS : readScopedJson(SAVED_ALERTS_KEY, uid, []);
+      return {
+        account: {id:u.id, name:u.name, login:u.login, salt:u.salt, hash:u.hash, createdAt:u.createdAt},
+        wallets: Array.isArray(uWallets) ? uWallets : [],
+        savedAlerts: Array.isArray(uAlerts) ? uAlerts : [],
+        alertsVisible: CURRENT_USER && CURRENT_USER.id === uid ? ALERTS_VISIBLE : readScopedFlag(ALERTS_VIS_KEY, uid, true),
+        hfSimHidden: !readScopedFlag(HF_SIM_VIS_KEY, uid, true)
+      };
+    });
+    const payload = {
+      app: 'Monitor DeFi',
+      version: APP_VERSION,
+      exportedAt: new Date().toISOString(),
+      wallets: WALLETS,
+      savedAlerts: SAVED_ALERTS,
+      alertsVisible: ALERTS_VISIBLE,
+      hfSimHidden: isHfSimDefaultHidden(),
+      activeAccountId: CURRENT_USER ? CURRENT_USER.id : null,
+      localAccounts,
+      guestData: {
+        wallets: Array.isArray(guestWallets) ? guestWallets : [],
+        savedAlerts: Array.isArray(guestAlerts) ? guestAlerts : [],
+        alertsVisible: readScopedFlag(ALERTS_VIS_KEY, null, true),
+        hfSimHidden: !readScopedFlag(HF_SIM_VIS_KEY, null, true)
+      },
+      prefs: {
+        theme: THEME,
+        privacy: PRIVACY,
+        autoMin: AUTO_MIN,
+        notifOn: NOTIF_ON
+      }
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'monitor-defi-carteiras.json';
+    a.download = 'monitor-defi-backup.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(()=>URL.revokeObjectURL(url), 1000);
-    setStatus(`${WALLETS.length} carteira(s) exportada(s) em JSON.`);
-  }catch(_e){ setStatus('Não foi possível exportar o arquivo JSON.'); }
+    const totalWallets = localAccounts.reduce((s,x)=>s+x.wallets.length, 0) + (Array.isArray(guestWallets) ? guestWallets.length : 0);
+    const totalAlerts = localAccounts.reduce((s,x)=>s+x.savedAlerts.length, 0) + (Array.isArray(guestAlerts) ? guestAlerts.length : 0);
+    const parts = [];
+    if(localAccounts.length) parts.push(`${localAccounts.length} conta(s) local(is)`);
+    parts.push(`${Math.max(WALLETS.length, totalWallets)} carteira(s)`);
+    parts.push(`${Math.max(SAVED_ALERTS.length, totalAlerts)} aviso(s)`);
+    setStatus(`Backup completo exportado (${parts.join(', ')}).`);
+    return true;
+  }catch(_e){
+    setStatus('Não foi possível exportar o arquivo JSON.');
+    return false;
+  }
 }
 
 function importWalletsJson(file){
@@ -2994,26 +4209,145 @@ function importWalletsJson(file){
   reader.onload = () => {
     try{
       const parsed = JSON.parse(String(reader.result || ''));
-      const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.wallets) ? parsed.wallets : []);
-      let added = 0;
-      for(const item of list){
-        const addr = normAddr(item?.addr || item || '');
-        if(!addr) continue;
-        const ex = WALLETS.find(w=>w.addr===addr);
-        const nm = cleanName(item?.name || '');
-        if(ex){
-          if(nm) ex.name = nm;
-          if(typeof item?.on === 'boolean') ex.on = item.on;
-        }else{
-          WALLETS.push({addr, name: nm || `Carteira ${WALLETS.length+1}`, on: item?.on !== false});
-          added++;
+      const rawAccounts = Array.isArray(parsed?.localAccounts) ? parsed.localAccounts : [];
+      const hasAccountsBackup = rawAccounts.length > 0;
+      let restoredAccounts = 0, addedAccounts = 0, totalWalletsAdded = 0, totalValidWallets = 0, totalAlertsAdded = 0, totalValidAlerts = 0;
+      let targetActiveUser = null;
+
+      if(hasAccountsBackup){
+        const users = readLocalUsers();
+        const idRemap = new Map();
+        for(const entry of rawAccounts){
+          const cleanAcc = sanitizeLocalAccount(entry?.account || entry);
+          if(!cleanAcc) continue;
+          restoredAccounts++;
+          let idx = users.findIndex(u => u && (u.id === cleanAcc.id || u.login === cleanAcc.login));
+          let targetUid = cleanAcc.id;
+          if(idx >= 0){
+            targetUid = users[idx].id;
+            users[idx] = {...users[idx], name: cleanAcc.name, login: cleanAcc.login, salt: cleanAcc.salt, hash: cleanAcc.hash, createdAt: users[idx].createdAt || cleanAcc.createdAt};
+          }else{
+            users.push(cleanAcc);
+            addedAccounts++;
+          }
+          idRemap.set(cleanAcc.id, targetUid);
+
+          const curUW = readScopedJson('defi_wallets', targetUid, []);
+          const mw = mergeWalletsArray(curUW, entry?.wallets);
+          totalValidWallets += mw.valid;
+          totalWalletsAdded += mw.added;
+          if(mw.valid > 0){
+            try{ localStorage.setItem(`defi_wallets_u_${targetUid}`, JSON.stringify(mw.list)); }catch(_e){}
+          }
+          const curUA = readScopedJson(SAVED_ALERTS_KEY, targetUid, []);
+          const ma = mergeAlertsArray(curUA, entry?.savedAlerts);
+          totalValidAlerts += ma.valid;
+          totalAlertsAdded += ma.added;
+          if(ma.added > 0 || ma.valid > 0){
+            try{ localStorage.setItem(`${SAVED_ALERTS_KEY}_u_${targetUid}`, JSON.stringify(ma.list)); }catch(_e){}
+          }
+          if(typeof entry?.alertsVisible === 'boolean'){
+            try{ localStorage.setItem(`${ALERTS_VIS_KEY}_u_${targetUid}`, entry.alertsVisible ? '1' : '0'); }catch(_e){}
+          }
+          if(typeof entry?.hfSimHidden === 'boolean'){
+            try{ localStorage.setItem(`${HF_SIM_VIS_KEY}_u_${targetUid}`, entry.hfSimHidden ? '0' : '1'); }catch(_e){}
+          }
+        }
+        if(restoredAccounts > 0){
+          writeLocalUsers(users);
+          const wantedId = parsed?.activeAccountId ? (idRemap.get(parsed.activeAccountId) || parsed.activeAccountId) : null;
+          if(wantedId){
+            targetActiveUser = users.find(u => u && u.id === wantedId) || null;
+          }else if(!CURRENT_USER && restoredAccounts === 1){
+            const firstId = [...idRemap.values()][0];
+            targetActiveUser = users.find(u => u && u.id === firstId) || null;
+          }
         }
       }
-      if(!added && !list.length){ setStatus('Arquivo JSON sem endereços EVM ou Solana válidos.'); return; }
-      saveWallets();
-      renderWallets();
-      setStatus(`Importação concluída (${added} nova(s) carteira(s)). Carregando…`);
-      go();
+
+      if(hasAccountsBackup && parsed?.guestData && typeof parsed.guestData === 'object'){
+        const gd = parsed.guestData;
+        const mwG = mergeWalletsArray(readScopedJson('defi_wallets', null, []), gd.wallets);
+        totalValidWallets += mwG.valid;
+        totalWalletsAdded += mwG.added;
+        if(mwG.valid > 0){
+          try{ localStorage.setItem('defi_wallets', JSON.stringify(mwG.list)); }catch(_e){}
+        }
+        const maG = mergeAlertsArray(readScopedJson(SAVED_ALERTS_KEY, null, []), gd.savedAlerts);
+        totalValidAlerts += maG.valid;
+        totalAlertsAdded += maG.added;
+        if(maG.added > 0 || maG.valid > 0){
+          try{ localStorage.setItem(SAVED_ALERTS_KEY, JSON.stringify(maG.list)); }catch(_e){}
+        }
+        if(typeof gd.alertsVisible === 'boolean'){
+          try{ localStorage.setItem(ALERTS_VIS_KEY, gd.alertsVisible ? '1' : '0'); }catch(_e){}
+        }
+        if(typeof gd.hfSimHidden === 'boolean'){
+          try{ localStorage.setItem(HF_SIM_VIS_KEY, gd.hfSimHidden ? '0' : '1'); }catch(_e){}
+        }
+      }
+
+      if(!hasAccountsBackup){
+        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.wallets) ? parsed.wallets : []);
+        const rawAlerts = Array.isArray(parsed?.savedAlerts) ? parsed.savedAlerts
+          : (Array.isArray(parsed?.alerts) ? parsed.alerts : []);
+        const mw = mergeWalletsArray(WALLETS, list);
+        WALLETS = mw.list;
+        totalValidWallets += mw.valid;
+        totalWalletsAdded += mw.added;
+        const ma = mergeAlertsArray(SAVED_ALERTS, rawAlerts);
+        totalValidAlerts += ma.valid;
+        totalAlertsAdded += ma.added;
+        if(ma.added > 0){
+          SAVED_ALERTS = ma.list;
+          persistSavedAlerts();
+        }
+        if(typeof parsed?.alertsVisible === 'boolean' && (ma.valid > 0 || SAVED_ALERTS.length > 0)){
+          ALERTS_VISIBLE = parsed.alertsVisible;
+          try{ localStorage.setItem(scopedKey(ALERTS_VIS_KEY), ALERTS_VISIBLE ? '1' : '0'); }catch(_e){}
+        }
+        if(typeof parsed?.hfSimHidden === 'boolean'){
+          try{ localStorage.setItem(scopedKey(HF_SIM_VIS_KEY), parsed.hfSimHidden ? '0' : '1'); }catch(_e){}
+        }
+      }
+
+      if(parsed?.prefs && typeof parsed.prefs === 'object'){
+        const pr = parsed.prefs;
+        if(pr.theme === 'light' || pr.theme === 'dark') applyTheme(pr.theme);
+        if(typeof pr.privacy === 'boolean') applyPrivacy(pr.privacy);
+        if(typeof pr.autoMin === 'number') applyAutoRefresh(pr.autoMin);
+        if(typeof pr.notifOn === 'boolean') applyNotif(pr.notifOn, false);
+      }
+
+      if(!restoredAccounts && !totalValidWallets && !totalValidAlerts){
+        setStatus('Arquivo JSON sem contas locais, carteiras ou avisos válidos.');
+        return;
+      }
+
+      closeAuthModal();
+      if(hasAccountsBackup){
+        if(targetActiveUser){
+          CURRENT_USER = targetActiveUser;
+          saveAuthSession(targetActiveUser.id, true);
+        }else if(CURRENT_USER){
+          CURRENT_USER = readLocalUsers().find(u => u && u.id === CURRENT_USER.id) || CURRENT_USER;
+        }
+        switchActiveProfile(false);
+      }else{
+        if(totalValidWallets){
+          saveWallets();
+          renderWallets();
+        }
+        renderMoves();
+      }
+
+      const parts = [];
+      if(restoredAccounts) parts.push(`${restoredAccounts} conta(s) local(is)${addedAccounts ? ` (${addedAccounts} nova)` : ''}`);
+      if(totalValidWallets) parts.push(`${totalWalletsAdded} nova(s) carteira(s)`);
+      if(totalValidAlerts) parts.push(`${totalAlertsAdded} aviso(s) restaurado(s)`);
+      const activeLbl = targetActiveUser ? ` · conectado como ${targetActiveUser.name || targetActiveUser.login}` : '';
+      setStatus(`Backup restaurado (${parts.join(', ')})${activeLbl}.${WALLETS.length ? ' Carregando…' : ''}`);
+      if(WALLETS.length && (hasAccountsBackup || totalValidWallets)) go();
     }catch(_e){ setStatus('Arquivo JSON inválido.'); }
   };
   reader.readAsText(file);
@@ -3057,7 +4391,7 @@ function go(){
   if($('#addr').value.trim()){ const ok = addWallet(); if(!ok && !parseAddrs($('#addr').value).length && !WALLETS.length){ setStatus('Endereço inválido — use um endereço EVM (0x...) ou Solana (Base58).'); return; } }
   const addrs = WALLETS.map(w=>w.addr);
   if(!addrs.length){ setStatus('Adicione pelo menos uma carteira.'); return; }
-  SIM_Q = {}; SIM_ADD = {}; SW_FORM = {}; SWAPS = {};
+  SIM_Q = {}; SIM_ADD = {}; SW_FORM = {}; SWAPS = {}; HF_SIM = {};
   MANUAL_PRICES = {}; MANUAL_WBTC = null; SIM_ASSET = 'BTC'; STRESS_PCT = 0;
   document.querySelectorAll('.stress-btn').forEach(b=>b.classList.toggle('on', +b.dataset.s === 0));
   if($('#stressHint')) $('#stressHint').textContent = 'Simula queda simultânea em todos os ativos voláteis';
@@ -3173,8 +4507,482 @@ function attachPwaManifest(){
   }catch(_e){}
 }
 
+async function initVisitorCounter(){
+  const badge = document.getElementById('visitorBadge');
+  if(!badge) return;
+  const NS = 'monitor_defi_0x12e0568fb986';
+  const UNIQ_KEY = 'monitor_defi_visited_uniq';
+  const CACHE_KEY = 'monitor_defi_visit_cache';
+  const SESSION_KEY = 'monitor_defi_visit_session';
+  let isNewUniq = false;
+  let isNewSession = false;
+  try{
+    if(!localStorage.getItem(UNIQ_KEY)){
+      isNewUniq = true;
+      localStorage.setItem(UNIQ_KEY, '1');
+    }
+  }catch(_e){}
+  try{
+    if(!sessionStorage.getItem(SESSION_KEY)){
+      isNewSession = true;
+      sessionStorage.setItem(SESSION_KEY, '1');
+    }
+  }catch(_e){ isNewSession = true; }
+
+  const renderBadge = (uniq, hits) => {
+    const u = Math.max(1, Number(uniq) || 1);
+    const h = Math.max(u, Number(hits) || u);
+    badge.innerHTML = `<span class="visit-dot"></span><span>Visitantes: <b>${u.toLocaleString('pt-BR')}</b> · Acessos: <b>${h.toLocaleString('pt-BR')}</b></span>`;
+  };
+
+  let cached = {u:1, h:1};
+  try{
+    const raw = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if(raw && (+raw.u > 0 || +raw.h > 0)) cached = {u:Math.max(1, +raw.u||1), h:Math.max(1, +raw.h||1)};
+  }catch(_e){}
+
+  const queryCounter = async (baseUrl, key, inc) => {
+    const url = `${baseUrl}/${NS}/${key}${inc ? '/up' : ''}`;
+    const r = await fetchT(url, {cache:'no-store'}, 5000);
+    if(!r.ok) throw new Error('status ' + r.status);
+    const j = await r.json();
+    const val = +(j?.count ?? j?.value ?? 0);
+    if(!(val >= 0)) throw new Error('invalid count');
+    return val;
+  };
+
+  for(const apiBase of ['https://api.counterapi.dev/v1', 'https://abacus.jasoncameron.dev']){
+    try{
+      if(apiBase.includes('counterapi.dev')){
+        const [hVal, uVal] = await Promise.all([
+          queryCounter(apiBase, 'hits', isNewSession),
+          queryCounter(apiBase, 'unique', isNewUniq).catch(()=>0)
+        ]);
+        const hits = Math.max(1, hVal || 1);
+        const uniq = Math.max(1, uVal || hits);
+        try{ localStorage.setItem(CACHE_KEY, JSON.stringify({u:uniq, h:hits})); }catch(_e){}
+        renderBadge(uniq, hits);
+        return;
+      }else{
+        const hUrl = `${apiBase}/${isNewSession ? 'hit' : 'get'}/${NS}/hits`;
+        const uUrl = `${apiBase}/${isNewUniq ? 'hit' : 'get'}/${NS}/unique`;
+        const [hr, ur] = await Promise.all([
+          fetchT(hUrl, {cache:'no-store'}, 5000),
+          fetchT(uUrl, {cache:'no-store'}, 5000).catch(()=>null)
+        ]);
+        if(hr && hr.ok){
+          const hj = await hr.json();
+          const uj = (ur && ur.ok) ? await ur.json().catch(()=>null) : null;
+          const hits = Math.max(1, +(hj?.value || 1));
+          const uniq = Math.max(1, +(uj?.value || hits));
+          try{ localStorage.setItem(CACHE_KEY, JSON.stringify({u:uniq, h:hits})); }catch(_e){}
+          renderBadge(uniq, hits);
+          return;
+        }
+      }
+    }catch(_e){}
+  }
+
+  // Fallback local caso o navegador/bloqueador impeça conexão com as APIs externas de contagem
+  if(isNewSession) cached.h = (cached.h || 0) + 1;
+  if(isNewUniq) cached.u = (cached.u || 0) + 1;
+  try{ localStorage.setItem(CACHE_KEY, JSON.stringify(cached)); }catch(_e){}
+  renderBadge(cached.u, cached.h);
+}
+
+/* ---------------------------------------------------------------------------
+   Cadastro, Login e Senha locais (salvos no navegador) + Modo sem cadastro
+   --------------------------------------------------------------------------- */
+function readLocalUsers(){
+  try{
+    const list = JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || '[]');
+    return Array.isArray(list) ? list : [];
+  }catch(_e){ return []; }
+}
+function writeLocalUsers(list){
+  try{ localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(list)); }catch(_e){}
+}
+function randomHex(bytesLen=16){
+  const arr = new Uint8Array(bytesLen);
+  if(window.crypto && window.crypto.getRandomValues){
+    window.crypto.getRandomValues(arr);
+  }else{
+    for(let i=0;i<bytesLen;i++) arr[i] = Math.floor(Math.random()*256);
+  }
+  return Array.from(arr, b => b.toString(16).padStart(2,'0')).join('');
+}
+function fallbackHashStr(str){
+  // Hash iterativo determinístico usado apenas se WebCrypto (HTTPS) estiver indisponível
+  let h1 = 0x811c9dc5, h2 = 0x01000193, h3 = 0x9e3779b9, h4 = 0x85ebca6b;
+  for(let r=0; r<256; r++){
+    for(let i=0; i<str.length; i++){
+      const c = str.charCodeAt(i) ^ (r & 0xff);
+      h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ ((c + i) & 0xff), 0x85ebca6b) >>> 0;
+      h3 = Math.imul(h3 ^ (h1 >>> 7), 0xc2b2ae35) >>> 0;
+      h4 = (h4 + ((h2 << 5) | (h2 >>> 27)) + c) >>> 0;
+    }
+  }
+  return [h1,h2,h3,h4].map(n => n.toString(16).padStart(8,'0')).join('');
+}
+async function hashPassword(password, salt){
+  const pw = String(password || '');
+  const s = String(salt || '');
+  try{
+    if(window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined'){
+      const enc = new TextEncoder();
+      const keyMat = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({name:'PBKDF2', salt:enc.encode('monitor_defi:' + s), iterations:100000, hash:'SHA-256'}, keyMat, 256);
+      const hex = Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2,'0')).join('');
+      return 'pbkdf2:' + hex;
+    }
+  }catch(_e){}
+  return 'fb:' + fallbackHashStr(s + ':' + pw + ':' + s);
+}
+async function verifyPassword(password, salt, storedHash){
+  if(String(storedHash || '').startsWith('fb:')){
+    return ('fb:' + fallbackHashStr(String(salt||'') + ':' + String(password||'') + ':' + String(salt||''))) === storedHash;
+  }
+  const h = await hashPassword(password, salt);
+  return h === storedHash;
+}
+function saveAuthSession(userId, persist){
+  try{ localStorage.removeItem(AUTH_SESSION_KEY); }catch(_e){}
+  try{ sessionStorage.removeItem(AUTH_SESSION_KEY); }catch(_e){}
+  if(!userId) return;
+  try{
+    if(persist) localStorage.setItem(AUTH_SESSION_KEY, userId);
+    else sessionStorage.setItem(AUTH_SESSION_KEY, userId);
+  }catch(_e){}
+}
+function restoreAuthSession(){
+  let uid = '';
+  try{ uid = sessionStorage.getItem(AUTH_SESSION_KEY) || localStorage.getItem(AUTH_SESSION_KEY) || ''; }catch(_e){}
+  if(!uid){ CURRENT_USER = null; return null; }
+  const u = readLocalUsers().find(x => x && x.id === uid) || null;
+  CURRENT_USER = u;
+  if(!u) saveAuthSession(null, false);
+  return u;
+}
+function syncVisitorVisibility(){
+  const wrap = document.getElementById('visitorWrap');
+  if(wrap) wrap.hidden = !CURRENT_USER;
+}
+function renderAuthBtn(){
+  syncVisitorVisibility();
+  const btn = document.getElementById('authBtn');
+  if(!btn) return;
+  const ico = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  if(CURRENT_USER){
+    const label = CURRENT_USER.name || CURRENT_USER.login;
+    btn.classList.add('on');
+    btn.title = `Conectado como ${label} (conta local no navegador) — clique para gerenciar`;
+    btn.innerHTML = `${ico}<span class="auth-lbl">${esc(label)}</span>`;
+  }else{
+    btn.classList.remove('on');
+    btn.title = 'Entrar ou criar conta local no navegador (opcional — você pode usar sem cadastro)';
+    btn.innerHTML = `${ico}<span class="auth-lbl">Entrar</span>`;
+  }
+}
+function switchActiveProfile(autoLoad){
+  renderAuthBtn();
+  STATE = null;
+  SIM_Q = {}; SIM_ADD = {}; SW_FORM = {}; SWAPS = {}; HF_SIM = {};
+  LAST_ALERT_SIG = ''; LAST_ALERT_TS = 0;
+  loadSavedAlertsState();
+  loadMoveSnapState();
+  loadWalletsState();
+  renderWallets();
+  renderAll();
+  if(autoLoad && WALLETS.length) go();
+}
+function closeAuthModal(){
+  const bd = document.getElementById('authBackdrop');
+  if(bd) bd.hidden = true;
+}
+function openAuthModal(defaultTab='login'){
+  const bd = document.getElementById('authBackdrop');
+  const modal = document.getElementById('authModal');
+  if(!bd || !modal) return;
+  let tab = CURRENT_USER ? 'account' : (defaultTab === 'register' ? 'register' : 'login');
+  let delArmed = false;
+
+  const eyeSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const bindPwEyes = () => {
+    modal.querySelectorAll('.auth-pw-eye').forEach(b => {
+      b.onclick = () => {
+        const inp = b.parentElement?.querySelector('input');
+        if(!inp) return;
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        b.setAttribute('aria-pressed', String(inp.type === 'text'));
+      };
+    });
+  };
+  const showMsg = (txt, kind='err') => {
+    const m = modal.querySelector('#authMsg');
+    if(!m) return;
+    if(!txt){ m.hidden = true; m.textContent = ''; m.className = 'auth-msg'; return; }
+    m.hidden = false;
+    m.className = `auth-msg ${kind}`;
+    m.textContent = txt;
+  };
+
+  const renderModal = () => {
+    if(CURRENT_USER){
+      const created = CURRENT_USER.createdAt ? new Date(CURRENT_USER.createdAt).toLocaleDateString('pt-BR') : '';
+      modal.innerHTML = `
+        <div class="auth-head">
+          <h2 id="authModalTitle">Minha Conta Local</h2>
+          <button type="button" class="auth-close" id="authClose" aria-label="Fechar">×</button>
+        </div>
+        <div class="auth-profile">
+          <div class="auth-profile-name">${esc(CURRENT_USER.name || CURRENT_USER.login)}</div>
+          <div class="auth-profile-sub">${esc(CURRENT_USER.login)}${created ? ` · criada em ${esc(created)}` : ''}</div>
+          <div class="auth-stats">
+            <span class="pill">${WALLETS.length} carteira(s)</span>
+            <span class="pill">${SAVED_ALERTS.length} aviso(s) salvo(s)</span>
+            <span class="pill" style="border-color:var(--good);color:var(--good)">Salvo no navegador</span>
+          </div>
+        </div>
+        <div class="auth-msg" id="authMsg" hidden></div>
+        <div class="auth-backup-row">
+          <button type="button" class="ghost" id="authExportBackup" title="Exportar backup completo da conta local, carteiras, avisos e preferências">Backup completo (JSON)</button>
+          <button type="button" class="ghost" id="authImportBackup" title="Restaurar backup completo de um arquivo JSON">Restaurar backup (JSON)</button>
+        </div>
+        <details>
+          <summary><b>Alterar senha</b></summary>
+          <form class="auth-form" id="authPwForm" style="margin-top:10px">
+            <div class="auth-field">
+              <label for="curPw">Senha atual</label>
+              <div class="auth-pw-wrap"><input id="curPw" type="password" autocomplete="current-password" required><button type="button" class="auth-pw-eye" aria-label="Mostrar senha">${eyeSvg}</button></div>
+            </div>
+            <div class="auth-field">
+              <label for="newPw">Nova senha (mín. 4 caracteres)</label>
+              <div class="auth-pw-wrap"><input id="newPw" type="password" autocomplete="new-password" minlength="4" required><button type="button" class="auth-pw-eye" aria-label="Mostrar senha">${eyeSvg}</button></div>
+            </div>
+            <div class="auth-field">
+              <label for="newPw2">Confirmar nova senha</label>
+              <div class="auth-pw-wrap"><input id="newPw2" type="password" autocomplete="new-password" minlength="4" required><button type="button" class="auth-pw-eye" aria-label="Mostrar senha">${eyeSvg}</button></div>
+            </div>
+            <button type="submit">Salvar nova senha</button>
+          </form>
+        </details>
+        <div class="auth-foot">
+          <button type="button" class="ghost" id="authLogout">Sair da conta (usar sem cadastro)</button>
+          <button type="button" class="ghost auth-danger" id="authDelete">${delArmed ? 'Confirmar exclusão desta conta local' : 'Excluir esta conta'}</button>
+        </div>`;
+
+      modal.querySelector('#authClose').onclick = closeAuthModal;
+      modal.querySelector('#authExportBackup').onclick = () => {
+        if(exportWalletsJson()) showMsg('Backup completo (conta local, carteiras e avisos) baixado em JSON!', 'ok');
+      };
+      modal.querySelector('#authImportBackup').onclick = () => { $('#importFile')?.click(); };
+      bindPwEyes();
+      modal.querySelector('#authPwForm').onsubmit = async e => {
+        e.preventDefault();
+        showMsg('');
+        const cur = modal.querySelector('#curPw').value;
+        const np1 = modal.querySelector('#newPw').value;
+        const np2 = modal.querySelector('#newPw2').value;
+        if(np1.length < 4){ showMsg('A nova senha deve ter pelo menos 4 caracteres.'); return; }
+        if(np1 !== np2){ showMsg('A confirmação da nova senha não confere.'); return; }
+        const ok = await verifyPassword(cur, CURRENT_USER.salt, CURRENT_USER.hash);
+        if(!ok){ showMsg('Senha atual incorreta.'); return; }
+        const users = readLocalUsers();
+        const idx = users.findIndex(x => x.id === CURRENT_USER.id);
+        if(idx === -1){ showMsg('Conta não encontrada.'); return; }
+        const newSalt = randomHex(16);
+        const newHash = await hashPassword(np1, newSalt);
+        users[idx].salt = newSalt;
+        users[idx].hash = newHash;
+        writeLocalUsers(users);
+        CURRENT_USER = users[idx];
+        modal.querySelector('#authPwForm').reset();
+        showMsg('Senha alterada com sucesso!', 'ok');
+      };
+      modal.querySelector('#authLogout').onclick = () => {
+        CURRENT_USER = null;
+        saveAuthSession(null, false);
+        closeAuthModal();
+        switchActiveProfile(true);
+        setStatus('Você saiu da conta e está usando o modo livre (sem cadastro).');
+      };
+      modal.querySelector('#authDelete').onclick = () => {
+        if(!delArmed){
+          delArmed = true;
+          renderModal();
+          showMsg('Clique novamente em "Confirmar exclusão" para apagar esta conta e as carteiras vinculadas a ela.', 'err');
+          return;
+        }
+        const uid = CURRENT_USER.id;
+        const users = readLocalUsers().filter(x => x.id !== uid);
+        writeLocalUsers(users);
+        for(const base of ['defi_wallets', SAVED_ALERTS_KEY, ALERTS_VIS_KEY, MOVE_KEY, HF_SIM_VIS_KEY]){
+          try{ localStorage.removeItem(`${base}_u_${uid}`); }catch(_e){}
+        }
+        CURRENT_USER = null;
+        saveAuthSession(null, false);
+        closeAuthModal();
+        switchActiveProfile(true);
+        setStatus('Conta local excluída deste navegador.');
+      };
+      return;
+    }
+
+    const guestCount = WALLETS.length;
+    const guestAlertsCount = SAVED_ALERTS.length;
+    const guestParts = [];
+    if(guestCount) guestParts.push(`${guestCount} carteira(s)`);
+    if(guestAlertsCount) guestParts.push(`${guestAlertsCount} aviso(s)`);
+    modal.innerHTML = `
+      <div class="auth-head">
+        <h2 id="authModalTitle">${tab === 'login' ? 'Entrar na Conta' : 'Criar Conta Local'}</h2>
+        <button type="button" class="auth-close" id="authClose" aria-label="Fechar">×</button>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab ${tab==='login'?'on':''}" data-t="login" role="tab" aria-selected="${tab==='login'}">Entrar</button>
+        <button type="button" class="auth-tab ${tab==='register'?'on':''}" data-t="register" role="tab" aria-selected="${tab==='register'}">Criar conta</button>
+      </div>
+      <div class="auth-msg" id="authMsg" hidden></div>
+      ${tab === 'login' ? `
+        <form class="auth-form" id="authLoginForm">
+          <div class="auth-field">
+            <label for="authLoginUser">Usuário ou E-mail</label>
+            <input id="authLoginUser" type="text" placeholder="ex: joao ou joao@email.com" autocomplete="username" required>
+          </div>
+          <div class="auth-field">
+            <label for="authLoginPw">Senha</label>
+            <div class="auth-pw-wrap"><input id="authLoginPw" type="password" placeholder="Digite sua senha" autocomplete="current-password" required><button type="button" class="auth-pw-eye" aria-label="Mostrar senha">${eyeSvg}</button></div>
+          </div>
+          <label class="auth-chk"><input id="authKeep" type="checkbox" checked> Manter conectado neste navegador</label>
+          <button type="submit">Entrar</button>
+        </form>
+      ` : `
+        <form class="auth-form" id="authRegForm">
+          <div class="auth-field">
+            <label for="authRegName">Nome (opcional)</label>
+            <input id="authRegName" type="text" placeholder="Como prefere ser chamado" maxlength="24" autocomplete="name">
+          </div>
+          <div class="auth-field">
+            <label for="authRegUser">Usuário ou E-mail</label>
+            <input id="authRegUser" type="text" placeholder="ex: joao ou joao@email.com" maxlength="64" autocomplete="username" required>
+          </div>
+          <div class="auth-field">
+            <label for="authRegPw">Senha (mín. 4 caracteres)</label>
+            <div class="auth-pw-wrap"><input id="authRegPw" type="password" placeholder="Crie uma senha" autocomplete="new-password" minlength="4" required><button type="button" class="auth-pw-eye" aria-label="Mostrar senha">${eyeSvg}</button></div>
+          </div>
+          <div class="auth-field">
+            <label for="authRegPw2">Confirmar senha</label>
+            <div class="auth-pw-wrap"><input id="authRegPw2" type="password" placeholder="Repita a senha" autocomplete="new-password" minlength="4" required><button type="button" class="auth-pw-eye" aria-label="Mostrar senha">${eyeSvg}</button></div>
+          </div>
+          ${guestParts.length ? `<label class="auth-chk"><input id="authImportGuest" type="checkbox" checked> Trazer os dados atuais (${guestParts.join(' e ')}) para esta conta</label>` : ''}
+          <label class="auth-chk"><input id="authRegKeep" type="checkbox" checked> Manter conectado neste navegador</label>
+          <button type="submit">Cadastrar e entrar</button>
+        </form>
+      `}
+      <div class="auth-note">Os cadastros, senhas (criptografadas) e carteiras ficam salvos <b>localmente apenas neste navegador</b>. Você também pode usar normalmente sem criar conta.</div>
+      <div class="auth-foot">
+        <button type="button" class="ghost" id="authRestoreGuest">Restaurar backup (JSON)</button>
+        <button type="button" class="ghost" id="authGuestBtn">Continuar sem cadastro</button>
+      </div>`;
+
+    modal.querySelector('#authClose').onclick = closeAuthModal;
+    modal.querySelector('#authRestoreGuest').onclick = () => { $('#importFile')?.click(); };
+    modal.querySelector('#authGuestBtn').onclick = closeAuthModal;
+    modal.querySelectorAll('.auth-tab').forEach(b => {
+      b.onclick = () => { tab = b.dataset.t; renderModal(); };
+    });
+    bindPwEyes();
+
+    const loginForm = modal.querySelector('#authLoginForm');
+    if(loginForm){
+      loginForm.onsubmit = async e => {
+        e.preventDefault();
+        showMsg('');
+        const login = String(modal.querySelector('#authLoginUser').value || '').trim().toLowerCase();
+        const pw = String(modal.querySelector('#authLoginPw').value || '');
+        const keep = !!modal.querySelector('#authKeep')?.checked;
+        if(!login || !pw){ showMsg('Preencha usuário/e-mail e senha.'); return; }
+        const u = readLocalUsers().find(x => x.login === login);
+        if(!u){ showMsg('Usuário não encontrado neste navegador. Clique em "Criar conta" para se cadastrar.'); return; }
+        const ok = await verifyPassword(pw, u.salt, u.hash);
+        if(!ok){ showMsg('Senha incorreta.'); return; }
+        CURRENT_USER = u;
+        saveAuthSession(u.id, keep);
+        closeAuthModal();
+        switchActiveProfile(true);
+        setStatus(`Bem-vindo(a), ${u.name || u.login}!`);
+      };
+    }
+
+    const regForm = modal.querySelector('#authRegForm');
+    if(regForm){
+      regForm.onsubmit = async e => {
+        e.preventDefault();
+        showMsg('');
+        const name = cleanName(modal.querySelector('#authRegName').value || '');
+        const login = String(modal.querySelector('#authRegUser').value || '').trim().toLowerCase();
+        const pw = String(modal.querySelector('#authRegPw').value || '');
+        const pw2 = String(modal.querySelector('#authRegPw2').value || '');
+        const keep = !!modal.querySelector('#authRegKeep')?.checked;
+        const importGuest = !!modal.querySelector('#authImportGuest')?.checked;
+        if(login.length < 3){ showMsg('Informe um usuário ou e-mail com pelo menos 3 caracteres.'); return; }
+        if(pw.length < 4){ showMsg('A senha deve ter pelo menos 4 caracteres.'); return; }
+        if(pw !== pw2){ showMsg('As senhas digitadas não conferem.'); return; }
+        const users = readLocalUsers();
+        if(users.some(x => x.login === login)){ showMsg('Já existe uma conta cadastrada com este usuário/e-mail neste navegador.'); return; }
+        const guestWallets = importGuest ? WALLETS.map(w => ({...w})) : [];
+        const guestAlerts = importGuest ? SAVED_ALERTS.map(a => ({...a})) : [];
+        const guestAlertsVis = ALERTS_VISIBLE;
+        const salt = randomHex(16);
+        const hash = await hashPassword(pw, salt);
+        const newUser = {
+          id: 'u' + Date.now().toString(36) + randomHex(4),
+          name: name || login.split('@')[0].slice(0, 24),
+          login,
+          salt,
+          hash,
+          createdAt: Date.now()
+        };
+        users.push(newUser);
+        writeLocalUsers(users);
+        CURRENT_USER = newUser;
+        saveAuthSession(newUser.id, keep);
+        if(guestWallets.length){
+          try{ localStorage.setItem(scopedKey('defi_wallets'), JSON.stringify(guestWallets)); }catch(_e){}
+        }
+        if(guestAlerts.length){
+          try{
+            localStorage.setItem(scopedKey(SAVED_ALERTS_KEY), JSON.stringify(guestAlerts));
+            localStorage.setItem(scopedKey(ALERTS_VIS_KEY), guestAlertsVis ? '1' : '0');
+          }catch(_e){}
+        }
+        closeAuthModal();
+        switchActiveProfile(true);
+        setStatus(`Conta criada localmente! Bem-vindo(a), ${newUser.name}.`);
+      };
+    }
+  };
+
+  renderModal();
+  bd.hidden = false;
+  setTimeout(() => { modal.querySelector('input')?.focus(); }, 30);
+}
+
+const authBtnEl = document.getElementById('authBtn');
+if(authBtnEl) authBtnEl.onclick = () => openAuthModal('login');
+const authBackdropEl = document.getElementById('authBackdrop');
+if(authBackdropEl) authBackdropEl.onclick = e => { if(e.target === authBackdropEl) closeAuthModal(); };
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && authBackdropEl && !authBackdropEl.hidden) closeAuthModal();
+});
+
 (function init(){
   attachPwaManifest();
+  restoreAuthSession();
+  loadSavedAlertsState();
+  loadMoveSnapState();
+  renderAuthBtn();
   let savedTheme = 'dark';
   try{
     savedTheme = localStorage.getItem('monitor_defi_theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
@@ -3185,9 +4993,9 @@ function attachPwaManifest(){
   applyTheme(savedTheme);
   syncVersionBadge();
   renderProtoStatus();
+  initVisitorCounter();
   fxLine(); fetchBrl(); liveTick(true);
-  try{ WALLETS = JSON.parse(localStorage.getItem('defi_wallets')||'[]'); }catch(e){ WALLETS=[]; }
-  WALLETS = (Array.isArray(WALLETS)?WALLETS:[]).map(w=>({addr:normAddr(w?.addr||''), name:cleanName(w?.name), on:w?.on!==false})).filter(w=>w.addr).map((w,i)=>({addr:w.addr, name:w.name||`Carteira ${i+1}`, on:w.on}));
+  loadWalletsState();
   const fromLink = walletsFromHash(location.hash); if(fromLink) WALLETS = fromLink;
   const clearHash = () => { if(/[#&]w=/.test(location.hash)) try{ history.replaceState(null,'', location.pathname + location.search); }catch(e){} };
   clearHash();
